@@ -88,6 +88,14 @@ h1 {
     margin: 80px auto 3px auto;
 }
 
+h1.super-heading {
+    margin: 80px auto 3px auto;
+}
+
+#heading.sub-heading {
+    margin: 0px auto 36px auto;
+}
+
 div.info {
     color: #aaa;
     font-size: 11px;
@@ -186,10 +194,6 @@ h3 {
 
 .portfolio-intro p {
     margin: 0;
-    color: #3a3833;
-    font-size: 1.05rem;
-    line-height: 1.55;
-    text-align: left;
 }
 
 .portfolio-grid {
