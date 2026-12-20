@@ -8,7 +8,7 @@ layout: is-pair
 ratio: ratio-4x5
 tone: tone-ash
 heroCaption: Garden approach and timber screen — placeholder plate.
-prevUrl: /projects/01-courtyard-house.html
+prevUrl: /projects/01-moongate.html
 nextUrl: /projects/03-mill-barn-conversion.html
 ---
 

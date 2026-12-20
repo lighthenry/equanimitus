@@ -6,12 +6,18 @@
     $for(projects)$
     <article class="portfolio-item $layout$">
         <a class="portfolio-link" href="$url$">
+            $if(image)$
+            <div class="portfolio-plate has-image $ratio$ $tone$">
+                <img src="$image$" alt="$title$" loading="lazy" />
+            </div>
+            $else$
             <div class="portfolio-plate $ratio$ $tone$" role="img" aria-label="Placeholder plate for $title$">
                 <span class="plate-label">Plate $number$</span>
             </div>
+            $endif$
             <div class="portfolio-caption">
                 <span class="portfolio-title">$title$</span>
-                <span class="portfolio-meta">$location$, $year$</span>
+                <span class="portfolio-meta">$location$ &middot; $year$</span>
             </div>
         </a>
     </article>
