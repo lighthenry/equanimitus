@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     for (var i = 0; i < posts.length; i++) {
         var paragraphs = posts[i].getElementsByTagName('p');
         if (paragraphs.length > 0) {
-            paragraphs[0].className += ' drop-cap-jerusalem';
+            paragraphs[0].classList.add('drop-cap-jerusalem');
         }
     }
 });

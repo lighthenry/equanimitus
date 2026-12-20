@@ -1,0 +1,51 @@
+<article class="project-page">
+    <div class="project-meta-strip">
+        <div class="project-meta-item">
+            <span class="project-meta-label">Location</span>
+            <span class="project-meta-value">$location$</span>
+        </div>
+        <div class="project-meta-item">
+            <span class="project-meta-label">Year</span>
+            <span class="project-meta-value">$year$</span>
+        </div>
+        <div class="project-meta-item">
+            <span class="project-meta-label">Typology</span>
+            <span class="project-meta-value">$typology$</span>
+        </div>
+    </div>
+
+    <figure class="project-hero">
+        <div class="project-plate ratio-16x10 $tone$" role="img" aria-label="Placeholder photograph for $title$">
+            <span class="plate-label">Plate $number$ — Primary View</span>
+        </div>
+        <figcaption class="project-figure-caption">$heroCaption$</figcaption>
+    </figure>
+
+    <div class="project-body">
+        $body$
+    </div>
+
+    <div class="project-gallery">
+        <figure style="margin:0;">
+            <div class="project-plate ratio-4x3 tone-plaster" role="img" aria-label="Placeholder drawing for $title$">
+                <span class="plate-label">Plan &amp; Elevation</span>
+            </div>
+            <figcaption class="project-figure-caption">Study drawing placeholder</figcaption>
+        </figure>
+        <figure style="margin:0;">
+            <div class="project-plate ratio-4x3 tone-ash" role="img" aria-label="Placeholder detail photograph for $title$">
+                <span class="plate-label">Material Detail</span>
+            </div>
+            <figcaption class="project-figure-caption">Detail photograph placeholder</figcaption>
+        </figure>
+    </div>
+
+    <nav class="project-nav" aria-label="Project navigation">
+        <a href="/contact.html">&larr; Back to Portfolio</a>
+        <span>
+            $if(prevUrl)$<a href="$prevUrl$">Previous</a>$endif$
+            $if(prevUrl)$$if(nextUrl)$ &nbsp;/&nbsp; $endif$$endif$
+            $if(nextUrl)$<a href="$nextUrl$">Next &rarr;</a>$endif$
+        </span>
+    </nav>
+</article>

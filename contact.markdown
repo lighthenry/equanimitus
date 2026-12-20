@@ -2,8 +2,5 @@
 title: Portfolio
 ---
 
-Studio Work
-===========
-
-I live in a small hut in the mountains of Kumano Kodō on Kii Hantō and would not
-like to be contacted.
+Selected architectural studies, residential works, and spatial investigations.
+Placeholder plates are shown below while project photography is prepared; select any work to view its project page.

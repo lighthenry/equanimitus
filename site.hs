@@ -1,6 +1,8 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
+import           Data.List (sortBy)
 import           Data.Monoid (mappend)
+import           Data.Ord (comparing)
 import           Hakyll
 
 
@@ -19,12 +21,32 @@ main = hakyll $ do
         route   idRoute
         compile compressCssCompiler
 
-    match (fromList ["about.md", "contact.markdown"]) $ do
+    match "about.md" $ do
         route   $ setExtension "html"
         compile $ pandocCompiler
             >>= loadAndApplyTemplate "templates/about-t.html" postCtx
             >>= loadAndApplyTemplate "templates/default.html" postCtx
             >>= relativizeUrls
+
+    match "projects/*" $ do
+        route $ setExtension "html"
+        compile $ pandocCompiler
+            >>= loadAndApplyTemplate "templates/project.html" defaultContext
+            >>= loadAndApplyTemplate "templates/default.html" defaultContext
+            >>= relativizeUrls
+
+    match "contact.markdown" $ do
+        route $ setExtension "html"
+        compile $ do
+            projects <- sortBy (comparing itemIdentifier) <$> loadAll "projects/*"
+            let portfolioCtx =
+                    listField "projects" defaultContext (return projects) `mappend`
+                    defaultContext
+
+            pandocCompiler
+                >>= loadAndApplyTemplate "templates/portfolio.html" portfolioCtx
+                >>= loadAndApplyTemplate "templates/default.html" portfolioCtx
+                >>= relativizeUrls
 
     match "posts/*" $ do
         route $ setExtension "html"
