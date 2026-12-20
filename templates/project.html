@@ -15,9 +15,15 @@
     </div>
 
     <figure class="project-hero">
-        <div class="project-plate ratio-16x10 $tone$" role="img" aria-label="Placeholder photograph for $title$">
+        $if(image)$
+        <div class="project-plate has-image $if(ratio)$$ratio$$else$ratio-16x10$endif$ $tone$">
+            <img src="$image$" alt="$title$" />
+        </div>
+        $else$
+        <div class="project-plate $if(ratio)$$ratio$$else$ratio-16x10$endif$ $tone$" role="img" aria-label="Placeholder photograph for $title$">
             <span class="plate-label">Plate $number$ — Primary View</span>
         </div>
+        $endif$
         <figcaption class="project-figure-caption">$heroCaption$</figcaption>
     </figure>
 
