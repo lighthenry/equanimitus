@@ -13,70 +13,321 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // Markdown: [Hakyll]{.glossary definition="A static site generator."}
+// Optional attributes: title, meta, source, extra, link, link-label
 document.addEventListener('DOMContentLoaded', function () {
-    const terms = document.querySelectorAll('.glossary, .hover-preview');
+    const terms = Array.from(document.querySelectorAll('.glossary, .hover-preview')).filter(function (term) {
+        const def = term.dataset.definition || term.dataset.preview || term.getAttribute('definition');
+        return Boolean(def && def.trim());
+    });
+    if (!terms.length) return;
+
+    function getAttr(el, name) {
+        return el.dataset[name] || el.getAttribute('data-' + name) || el.getAttribute(name) || '';
+    }
+
+    function formatTitle(term) {
+        const custom = getAttr(term, 'title');
+        if (custom) return custom.trim();
+        const text = (term.textContent || '').trim();
+        return text ? text.charAt(0).toUpperCase() + text.slice(1) : 'Note';
+    }
+
+    function getPageTitle() {
+        const h = document.getElementById('heading');
+        return h ? h.textContent.trim() : '';
+    }
+
     const popup = document.createElement('div');
     popup.className = 'glossary-popup';
     popup.id = 'glossary-definition';
-    popup.setAttribute('role', 'tooltip');
+    popup.setAttribute('role', 'dialog');
+    popup.setAttribute('aria-modal', 'false');
     popup.hidden = true;
+
+    popup.innerHTML =
+        '<div class="gwern-titlebar">' +
+            '<div class="gwern-controls">' +
+                '<button type="button" class="gwern-btn gwern-close" aria-label="Close popup" title="Close">' +
+                    '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>' +
+                '</button>' +
+                '<button type="button" class="gwern-btn gwern-pin" aria-label="Pin popup" aria-pressed="false" title="Pin popup">' +
+                    '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 2h4l-.4 3.2L9 6.8v.9H6.5V10.5L6 11l-.5-.5V7.7H3v-.9l1.4-1.6L4 2z"/></svg>' +
+                '</button>' +
+                '<button type="button" class="gwern-btn gwern-collapse" aria-label="Collapse popup" aria-pressed="false" title="Collapse">' +
+                    '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6h7"/></svg>' +
+                '</button>' +
+            '</div>' +
+            '<span class="gwern-title"></span>' +
+            '<span class="gwern-status-spacer" aria-hidden="true"></span>' +
+        '</div>' +
+        '<div class="gwern-body">' +
+            '<div class="gwern-heading"></div>' +
+            '<div class="gwern-meta"></div>' +
+            '<p class="gwern-definition"></p>' +
+            '<p class="gwern-extra" hidden></p>' +
+            '<a class="gwern-source-link" target="_blank" rel="noopener noreferrer" hidden></a>' +
+        '</div>' +
+        '<div class="gwern-drawer" hidden>' +
+            '<button type="button" class="gwern-drawer-toggle" aria-expanded="false">' +
+                '<span class="gwern-drawer-label"></span>' +
+                '<span class="gwern-drawer-hint"><span class="gwern-drawer-hint-text">Click to expand</span> <span class="gwern-chevron">&lsaquo;</span></span>' +
+            '</button>' +
+            '<div class="gwern-drawer-panel" hidden>' +
+                '<ul class="gwern-term-list"></ul>' +
+            '</div>' +
+        '</div>';
+
     document.body.appendChild(popup);
+
+    const titlebar = popup.querySelector('.gwern-titlebar');
+    const titleEl = popup.querySelector('.gwern-title');
+    const headingEl = popup.querySelector('.gwern-heading');
+    const metaEl = popup.querySelector('.gwern-meta');
+    const defEl = popup.querySelector('.gwern-definition');
+    const extraEl = popup.querySelector('.gwern-extra');
+    const linkEl = popup.querySelector('.gwern-source-link');
+    const closeBtn = popup.querySelector('.gwern-close');
+    const pinBtn = popup.querySelector('.gwern-pin');
+    const collapseBtn = popup.querySelector('.gwern-collapse');
+    const drawerEl = popup.querySelector('.gwern-drawer');
+    const drawerToggle = popup.querySelector('.gwern-drawer-toggle');
+    const drawerLabel = popup.querySelector('.gwern-drawer-label');
+    const drawerHintText = popup.querySelector('.gwern-drawer-hint-text');
+    const drawerPanel = popup.querySelector('.gwern-drawer-panel');
+    const termList = popup.querySelector('.gwern-term-list');
+
     let active = null;
     let pinned = false;
-    let timer;
+    let collapsed = false;
+    let manuallyMoved = false;
+    let openTimer;
+    let closeTimer;
+
+    function setPinned(next) {
+        pinned = next;
+        popup.classList.toggle('is-pinned', pinned);
+        pinBtn.setAttribute('aria-pressed', String(pinned));
+        pinBtn.setAttribute('aria-label', pinned ? 'Unpin popup' : 'Pin popup');
+        pinBtn.title = pinned ? 'Unpin popup' : 'Pin popup';
+    }
+
+    function setCollapsed(next) {
+        collapsed = next;
+        popup.classList.toggle('is-collapsed', collapsed);
+        collapseBtn.setAttribute('aria-pressed', String(collapsed));
+        collapseBtn.setAttribute('aria-label', collapsed ? 'Expand popup' : 'Collapse popup');
+        collapseBtn.title = collapsed ? 'Expand' : 'Collapse';
+        if (!manuallyMoved && active) position();
+    }
+
+    function setDrawerOpen(next) {
+        drawerToggle.setAttribute('aria-expanded', String(next));
+        drawerPanel.hidden = !next;
+        drawerHintText.textContent = next ? 'Click to collapse' : 'Click to expand';
+        if (!manuallyMoved && active) position();
+    }
+
     function close() {
-        clearTimeout(timer);
+        clearTimeout(openTimer);
+        clearTimeout(closeTimer);
         if (active) {
             active.setAttribute('aria-expanded', 'false');
             active.removeAttribute('aria-describedby');
         }
         active = null;
-        pinned = false;
+        manuallyMoved = false;
+        setPinned(false);
+        setCollapsed(false);
+        setDrawerOpen(false);
         popup.hidden = true;
     }
-    function position() {
-        const rect = active.getBoundingClientRect();
-        const width = popup.offsetWidth;
-        const height = popup.offsetHeight;
+
+    function clampToViewport(left, top) {
         const gap = 10;
-        popup.style.left = Math.max(gap, Math.min(rect.left, innerWidth - width - gap)) + 'px';
-        const below = rect.bottom + gap;
-        const top = below + height <= innerHeight - gap ? below : rect.top - height - gap;
-        popup.style.top = Math.max(gap, Math.min(top, innerHeight - height - gap)) + 'px';
+        const maxLeft = Math.max(gap, innerWidth - popup.offsetWidth - gap);
+        const maxTop = Math.max(gap, innerHeight - popup.offsetHeight - gap);
+        return {
+            left: Math.max(gap, Math.min(left, maxLeft)),
+            top: Math.max(gap, Math.min(top, maxTop))
+        };
     }
-    function open(term) {
-        clearTimeout(timer);
-        if (active !== term) close();
+
+    function position() {
+        if (!active) return;
+        const rect = active.getBoundingClientRect();
+        const gap = 10;
+        const below = rect.bottom + gap;
+        const above = rect.top - popup.offsetHeight - gap;
+        const chosenTop = below + popup.offsetHeight <= innerHeight - gap || above < gap ? below : above;
+        const clamped = clampToViewport(rect.left, chosenTop);
+        popup.style.left = clamped.left + 'px';
+        popup.style.top = clamped.top + 'px';
+    }
+
+    function populateDrawer(currentTerm) {
+        const others = terms.filter(function (t) { return t !== currentTerm; });
+        termList.innerHTML = '';
+        if (!others.length) {
+            drawerEl.hidden = true;
+            return;
+        }
+        drawerEl.hidden = false;
+        drawerLabel.textContent = 'In this post (' + others.length + '):';
+        others.forEach(function (other) {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gwern-term-jump';
+            btn.textContent = formatTitle(other);
+            btn.addEventListener('click', function () {
+                const keepPinned = pinned;
+                manuallyMoved = true;
+                open(other, { keepPosition: true });
+                setPinned(keepPinned || true);
+            });
+            li.appendChild(btn);
+            termList.appendChild(li);
+        });
+    }
+
+    function open(term, options) {
+        options = options || {};
+        clearTimeout(openTimer);
+        clearTimeout(closeTimer);
+        if (active && active !== term) {
+            active.setAttribute('aria-expanded', 'false');
+            active.removeAttribute('aria-describedby');
+        }
         active = term;
-        popup.textContent = term.dataset.definition || term.dataset.preview || term.getAttribute('definition');
+
+        const heading = formatTitle(term);
+        const def = (term.dataset.definition || term.dataset.preview || term.getAttribute('definition') || '').trim();
+        const customMeta = getAttr(term, 'meta').trim();
+        const customSource = getAttr(term, 'source').trim();
+        const extra = getAttr(term, 'extra').trim();
+        const href = getAttr(term, 'link').trim();
+        const hrefLabel = getAttr(term, 'link-label').trim() || 'Read more \u2192';
+        const pageTitle = getPageTitle();
+
+        titleEl.textContent = heading;
+        headingEl.textContent = heading;
+        popup.setAttribute('aria-label', heading + ' definition');
+
+        const metaParts = [];
+        metaParts.push(customMeta || 'Glossary note');
+        if (customSource) metaParts.push(customSource);
+        else if (pageTitle) metaParts.push(pageTitle);
+        metaEl.textContent = metaParts.join(' \u00b7 ');
+
+        defEl.textContent = def;
+
+        if (extra) {
+            extraEl.textContent = extra;
+            extraEl.hidden = false;
+        } else {
+            extraEl.textContent = '';
+            extraEl.hidden = true;
+        }
+
+        if (href && /^(\/|https?:\/\/)/i.test(href)) {
+            linkEl.href = href;
+            linkEl.textContent = hrefLabel;
+            linkEl.hidden = false;
+        } else {
+            linkEl.removeAttribute('href');
+            linkEl.hidden = true;
+        }
+
+        setCollapsed(false);
+        setDrawerOpen(false);
+        populateDrawer(term);
+
         popup.hidden = false;
         term.setAttribute('aria-expanded', 'true');
         term.setAttribute('aria-describedby', popup.id);
-        position();
+
+        if (!options.keepPosition) {
+            manuallyMoved = false;
+            position();
+        } else {
+            const rect = popup.getBoundingClientRect();
+            const clamped = clampToViewport(rect.left, rect.top);
+            popup.style.left = clamped.left + 'px';
+            popup.style.top = clamped.top + 'px';
+        }
     }
-    function leave() {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-            if (!pinned && active !== document.activeElement && !popup.matches(':hover')) close();
+
+    function scheduleClose() {
+        clearTimeout(openTimer);
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+            if (!pinned && !popup.matches(':hover') && (!active || active !== document.activeElement)) {
+                close();
+            }
         }, 180);
     }
+
+    closeBtn.addEventListener('click', close);
+    pinBtn.addEventListener('click', function () { setPinned(!pinned); });
+    collapseBtn.addEventListener('click', function () { setCollapsed(!collapsed); });
+    drawerToggle.addEventListener('click', function () {
+        setDrawerOpen(drawerToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Dragging the title bar pins the pop-frame so it can sit aside while reading.
+    let dragOffset = null;
+    titlebar.addEventListener('pointerdown', function (event) {
+        if (event.target.closest('button')) return;
+        const rect = popup.getBoundingClientRect();
+        dragOffset = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+        popup.classList.add('is-dragging');
+        setPinned(true);
+        manuallyMoved = true;
+        titlebar.setPointerCapture(event.pointerId);
+    });
+    titlebar.addEventListener('pointermove', function (event) {
+        if (!dragOffset) return;
+        const clamped = clampToViewport(event.clientX - dragOffset.x, event.clientY - dragOffset.y);
+        popup.style.left = clamped.left + 'px';
+        popup.style.top = clamped.top + 'px';
+    });
+    function endDrag() {
+        if (!dragOffset) return;
+        dragOffset = null;
+        popup.classList.remove('is-dragging');
+    }
+    titlebar.addEventListener('pointerup', endDrag);
+    titlebar.addEventListener('pointercancel', endDrag);
+
     terms.forEach(function (term) {
-        const definition = term.dataset.definition || term.dataset.preview || term.getAttribute('definition');
-        if (!definition || !definition.trim()) return;
         term.classList.add('glossary-trigger');
         term.tabIndex = 0;
         term.setAttribute('role', 'button');
         term.setAttribute('aria-expanded', 'false');
         term.setAttribute('aria-controls', popup.id);
+
         term.addEventListener('pointerenter', function (event) {
-            if (event.pointerType === 'mouse') open(term);
+            if (event.pointerType !== 'mouse') return;
+            if (pinned && active !== term) return;
+            clearTimeout(closeTimer);
+            clearTimeout(openTimer);
+            openTimer = setTimeout(function () { open(term); }, active ? 40 : 90);
         });
-        term.addEventListener('pointerleave', leave);
-        term.addEventListener('focus', function () { open(term); });
-        term.addEventListener('blur', function () { if (active === term) close(); });
+        term.addEventListener('pointerleave', scheduleClose);
+        term.addEventListener('focus', function () {
+            if (pinned && active !== term) return;
+            open(term);
+        });
+        term.addEventListener('blur', function () {
+            if (active === term && !pinned) scheduleClose();
+        });
+
         function toggle() {
             if (active === term && pinned) close();
-            else { open(term); pinned = true; }
+            else {
+                open(term);
+                setPinned(true);
+            }
         }
         term.addEventListener('click', toggle);
         term.addEventListener('keydown', function (event) {
@@ -86,14 +337,28 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
-    popup.addEventListener('pointerenter', function () { clearTimeout(timer); });
-    popup.addEventListener('pointerleave', leave);
+
+    popup.addEventListener('pointerenter', function () { clearTimeout(closeTimer); });
+    popup.addEventListener('pointerleave', scheduleClose);
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape') close(); });
     document.addEventListener('pointerdown', function (event) {
-        if (active && !active.contains(event.target) && !popup.contains(event.target)) close();
+        if (active && !pinned && !active.contains(event.target) && !popup.contains(event.target)) {
+            close();
+        }
     });
-    window.addEventListener('resize', close);
+    window.addEventListener('resize', function () {
+        if (!active) return;
+        if (pinned && manuallyMoved) {
+            const rect = popup.getBoundingClientRect();
+            const clamped = clampToViewport(rect.left, rect.top);
+            popup.style.left = clamped.left + 'px';
+            popup.style.top = clamped.top + 'px';
+        } else {
+            position();
+        }
+    });
     window.addEventListener('scroll', function (event) {
-        if (!popup.contains(event.target)) close();
+        if (!active || pinned || popup.contains(event.target)) return;
+        close();
     }, true);
 });

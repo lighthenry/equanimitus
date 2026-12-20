@@ -153,40 +153,296 @@ h3 {
 }
 
 
-/* Definitions use the site's restrained serif typography. */
+/* Gwern-style keyword pop-frames using the site's restrained serif typography. */
 .glossary, .hover-preview {
     border-bottom: 1px dotted #777;
     color: inherit;
     text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease;
 }
 .glossary-trigger { cursor: help; }
+.glossary-trigger:hover,
+.glossary-trigger[aria-expanded="true"] {
+    border-bottom-style: solid;
+    border-bottom-color: #25231f;
+}
 .glossary-trigger:focus-visible {
     outline: 2px solid #70634b;
     outline-offset: 3px;
 }
-.glossary-trigger[aria-expanded="true"] { border-bottom-style: solid; }
+
 .glossary-popup {
     position: fixed;
     z-index: 1000;
     box-sizing: border-box;
-    width: 22rem;
+    width: 26rem;
     max-width: calc(100vw - 20px);
     max-height: calc(100dvh - 20px);
-    overflow: auto;
-    padding: 1rem 1.2rem;
-    border: 1px solid #bcb8ac;
-    border-top: 3px solid #70634b;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #9d9a91;
     background: whitesmoke;
-    color: #25231f;
+    color: #1f1e1b;
     font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.1rem;
-    line-height: 1.5;
     text-align: left;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    box-shadow: 0 6px 24px rgb(0 0 0 / 14%);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 16%), 0 2px 6px rgb(0 0 0 / 8%);
+    animation: gwern-pop-in 120ms ease-out;
 }
 .glossary-popup[hidden] { display: none; }
+.glossary-popup.is-collapsed .gwern-body,
+.glossary-popup.is-collapsed .gwern-drawer {
+    display: none;
+}
+
+@keyframes gwern-pop-in {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gwern-titlebar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    background: #e7e5df;
+    border-bottom: 1px solid #c6c3ba;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 11px;
+    line-height: 1;
+    color: #2f2d28;
+    user-select: none;
+    touch-action: none;
+    cursor: grab;
+}
+.gwern-titlebar:active,
+.glossary-popup.is-dragging .gwern-titlebar {
+    cursor: grabbing;
+}
+.glossary-popup.is-pinned .gwern-titlebar {
+    background: #dfddd6;
+}
+.glossary-popup.is-collapsed .gwern-titlebar {
+    border-bottom: 0;
+}
+
+.gwern-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.gwern-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #5f5c55;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.gwern-btn:hover {
+    background: #d8d5cc;
+    color: #1f1e1b;
+}
+.gwern-btn:focus-visible {
+    outline: 2px solid #70634b;
+    outline-offset: 1px;
+}
+.gwern-btn[aria-pressed="true"] {
+    background: #2f2d28;
+    color: whitesmoke;
+    border-color: #2f2d28;
+}
+.gwern-btn svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+}
+
+.gwern-title {
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+    letter-spacing: 0.01em;
+}
+
+.gwern-status-spacer {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #77746d;
+    font-size: 10px;
+}
+
+.gwern-body {
+    padding: 14px 18px 16px 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.gwern-heading {
+    margin: 0 0 4px 0;
+    padding-bottom: 1px;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1a1917;
+    display: inline-block;
+    border-bottom: 1px solid #444;
+}
+
+.gwern-meta {
+    margin: 0 0 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: #6b6861;
+    padding-left: 2px;
+}
+.gwern-meta::before {
+    content: "↳ ";
+    color: #9a968e;
+}
+
+.gwern-definition {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.5;
+    color: #25231f;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.gwern-extra {
+    margin: 11px 0 0 0;
+    padding-top: 9px;
+    border-top: 0.5px dotted #c6c3ba;
+    font-size: 0.96rem;
+    line-height: 1.48;
+    color: #3f3d37;
+}
+
+.gwern-source-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: #25231f;
+    text-decoration: none;
+    border-bottom: 1px dotted #777;
+}
+.gwern-source-link:hover {
+    border-bottom-style: solid;
+    border-bottom-color: #1f1e1b;
+}
+
+/* Faded collapsible drawer echoing Gwern's Backlinks / Similar Links footer */
+.gwern-drawer {
+    margin: 0 12px 12px 12px;
+    border: 1px solid #d5d2c9;
+    background: #efeee9;
+}
+
+.gwern-drawer-toggle {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: #e8e6e0;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.88rem;
+    color: #6b6861;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+.gwern-drawer-toggle:hover,
+.gwern-drawer-toggle[aria-expanded="true"] {
+    background: #e0ddd5;
+    color: #2f2d28;
+}
+.gwern-drawer-label {
+    font-weight: 600;
+}
+.gwern-drawer-hint {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 10px;
+    color: #77746d;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.gwern-chevron {
+    display: inline-block;
+    transition: transform 150ms ease;
+}
+.gwern-drawer-toggle[aria-expanded="true"] .gwern-chevron {
+    transform: rotate(-90deg);
+}
+
+.gwern-drawer-panel {
+    padding: 6px 10px 8px 10px;
+    border-top: 1px solid #d5d2c9;
+    max-height: 220px;
+    overflow-y: auto;
+}
+.gwern-drawer-panel[hidden] { display: none; }
+
+.gwern-term-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.gwern-term-list li {
+    margin: 3px 0;
+}
+.gwern-term-jump {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 1px 0;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.94rem;
+    color: #3f3d37;
+    cursor: pointer;
+    text-align: left;
+    border-bottom: 1px dotted #9a968e;
+}
+.gwern-term-jump:hover {
+    color: #1a1917;
+    border-bottom-style: solid;
+    border-bottom-color: #1a1917;
+}
+.gwern-term-jump::before {
+    content: "✦ ";
+    font-size: 0.72em;
+    color: #8f8c84;
+    border: 0;
+    display: inline-block;
+    margin-right: 2px;
+}
+
+@media (max-width: 640px) {
+    .glossary-popup {
+        width: calc(100vw - 20px);
+    }
+}
 /* Portfolio & Project Pages — restrained architectural layout */
 .portfolio-intro {
     margin: 24px 0 42px 0;

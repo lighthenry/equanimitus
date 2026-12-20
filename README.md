@@ -8,10 +8,19 @@ Write a Pandoc bracketed span in any Markdown post:
 I built this with [Hakyll]{.glossary definition="A static site generator written in Haskell."}.
 ```
 
-Hover to read, or tap/click to keep a definition open. Tap the term again,
-click outside, or press Escape to close it. Keyboard users can Tab to a
-term, then use Enter or Space to pin or toggle its definition.
-You can move the pointer into the popup to read or select its text.
+Hover to read, or tap/click to pin the pop-frame open. Pinned pop-frames stay
+open while scrolling, can be dragged by their title bar, collapsed to a single
+bar, or closed with `×` or `Escape`. Keyboard users can Tab to a term and press
+Enter or Space to pin or toggle it.
+
+Optional attributes add extra Gwern-style metadata and context:
+
+```markdown
+[Bridge of Incidents]{.glossary definition="A sequence of apparently unrelated events leading toward an assumed outcome." meta="Concept" source="Neville Goddard" extra="Used here as a reflective metaphor for an unfolding journey."}
+```
+
+Supported optional attributes: `title`, `meta`, `source`, `extra`, `link`, and
+`link-label`.
 
 Definitions are plain text, not HTML or Markdown. Use single quotes around
 the attribute if the definition contains double quotes:
