@@ -1,0 +1,34 @@
+<div class="portfolio-intro post-content">
+    $body$
+</div>
+
+<div class="portfolio-grid" aria-label="Selected works">
+    $for(projects)$
+    <article class="portfolio-item $layout$">
+        <a class="portfolio-link" href="$url$">
+            <div class="portfolio-plate $ratio$ $tone$" role="img" aria-label="Placeholder plate for $title$">
+                <span class="plate-label">Plate $number$</span>
+            </div>
+            <div class="portfolio-caption">
+                <span class="portfolio-title">$title$</span>
+                <span class="portfolio-meta">$location$, $year$</span>
+            </div>
+        </a>
+    </article>
+    $endfor$
+</div>
+
+<section class="portfolio-index" aria-label="Project index">
+    <h3 class="portfolio-index-heading">Index</h3>
+    <ul class="portfolio-index-list">
+        $for(projects)$
+        <li>
+            <a class="portfolio-index-row" href="$url$">
+                <span class="portfolio-index-num">$number$</span>
+                <span>$title$</span>
+                <span class="portfolio-index-meta">$typology$ · $year$</span>
+            </a>
+        </li>
+        $endfor$
+    </ul>
+</section>
