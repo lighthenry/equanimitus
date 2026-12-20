@@ -88,14 +88,6 @@ h1 {
     margin: 80px auto 3px auto;
 }
 
-h1.super-heading {
-    margin: 80px auto 3px auto;
-}
-
-#heading.sub-heading {
-    margin: 0px auto 36px auto;
-}
-
 div.info {
     color: #aaa;
     font-size: 11px;

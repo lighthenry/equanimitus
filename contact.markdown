@@ -1,6 +1,5 @@
 ---
 title: Portfolio
-superTitle: Dan Holy
 ---
 
 Selected architectural studies, residential works, and spatial investigations.
