@@ -1,11 +1,14 @@
 ---
-title: "Faith in the Unseen: Building Before the Proof Arrives"
+title: Faith
 date: 2026-12-20
 ---
 
-Every building begins in a place no one else can visit. Long before concrete meets ground or timber carries a roof, a structure exists only as lines on paper, tolerances checked in quiet rooms, and a picture held steadily in someone’s head. On an empty site in the rain, little suggests the finished room will ever stand. Yet the work proceeds — drawing by drawing, trench by trench — on the strength of a conviction that arrives before the proof.
+AN INSPECTION OF MINDSET
+=======================
 
-Most worthwhile efforts ask for that same stretch of trust. Whether shaping a habit, building something uncertain, or making clear judgements under pressure, there is almost always a gap between committing to a direction and seeing the world reflect it back. Four unlikely thinkers circled this problem from separate corners: Neville Goddard, a mystic and lecturer; Napoleon Hill, a Depression-era chronicler of ambition; Joe Dispenza, a chiropractor writing on habit & meditation; and Mark Douglas, a trading psychologist. Placed side by side, they help answer a grounded question: *how do we keep faith with the unseen without slipping into wishful thinking?*
+I am an architect. Each building I have ever worked on begins in a space no one else can visit. Long before ground is broken, or models are made, is a picture suspended carefully in the mind. On that barren, forgotten site, the rain falls, and little suggests a beautiful building will ever stand. Yet the cogs turn, things begin to happen - actions are carried out solely on the strength of a conviction arrived at before the proof.
+
+All worthwhile efforts ask for this trust. Whether shaping a habit, building something uncertain, or making clear judgements under pressure, there is almost always a gap between committing to a direction and seeing the world reflect it back. This essay explores 4 thinkers who circled this problem from separate corners: Neville Goddard, Napoleon Hill, Joe Dispenza, and Mark Douglas, a trading psychologist. Placed side by side, they help answer a grounded question: *how do we keep faith with the unseen without slipping into wishful thinking?*
 
 ---
 
