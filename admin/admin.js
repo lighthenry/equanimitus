@@ -1897,7 +1897,7 @@
         const targetCount = mode === 'row-3' ? 3 : mode === 'row-2' ? 2 : Math.max(1, items.length);
         const hintMap = {
             big: 'Full width across the text column.',
-            'row-3': '3 images flush across the width (no margins).',
+            'row-3': '3 images across the width with equal spacing.',
             'row-2': '2 images side by side across the width.',
         };
         $('selected-images-hint').textContent = hintMap[mode] || '';
@@ -2361,7 +2361,7 @@
             const snippet = buildImageLayoutMarkdown();
             insertAroundSelection(ta, snippet, '', '');
             closeModal('image-modal');
-            toast(`Added ${used.length} image${used.length > 1 ? 's' : ''} (${mode === 'row-3' ? '3 across, flush' : mode === 'row-2' ? '2 across' : 'Big'}). Publish to push live.`, { type: 'ok' });
+            toast(`Added ${used.length} image${used.length > 1 ? 's' : ''} (${mode === 'row-3' ? '3 across' : mode === 'row-2' ? '2 across' : 'Big'}). Publish to push live.`, { type: 'ok' });
         });
 
         // Image picker modal upload (supports multiple files)
