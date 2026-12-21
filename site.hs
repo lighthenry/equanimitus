@@ -36,10 +36,14 @@ main = hakyll $ do
 
     match "projects/*" $ do
         route $ setExtension "html"
-        compile $ pandocCompiler
-            >>= loadAndApplyTemplate "templates/project.html" defaultContext
-            >>= loadAndApplyTemplate "templates/default.html" defaultContext
-            >>= relativizeUrls
+        compile $ do
+            let projectCtx =
+                    constField "pageEyebrow" "Portfolio" `mappend`
+                    defaultContext
+            pandocCompiler
+                >>= loadAndApplyTemplate "templates/project.html" defaultContext
+                >>= loadAndApplyTemplate "templates/default.html" projectCtx
+                >>= relativizeUrls
 
     match "contact.markdown" $ do
         route $ setExtension "html"

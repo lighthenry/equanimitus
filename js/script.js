@@ -378,3 +378,30 @@ document.addEventListener('DOMContentLoaded', function () {
         close();
     }, true);
 });
+
+// Subtle top-left moon/sun dark mode toggle
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('theme-toggle');
+    if (!toggle) return;
+
+    function sync(isDark) {
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.title = isDark ? 'Light mode' : 'Dark mode';
+    }
+
+    sync(document.documentElement.getAttribute('data-theme') === 'dark');
+
+    toggle.addEventListener('click', function () {
+        const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+        if (nextDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+            localStorage.setItem('equanimitus-theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        sync(nextDark);
+    });
+});
