@@ -1380,7 +1380,8 @@
 
         const pageEl = $('proj-preview-page');
         pageEl.innerHTML = `
-            <div class="site-heading" style="margin-top:0">${escapeHtml(title)}</div>
+            <div class="site-heading" style="margin-top:0">Portfolio</div>
+            <h1 style="font-size:1.85em;text-align:center;font-variant:small-caps;font-weight:600;margin:0 auto 20px;line-height:1.1">${escapeHtml(title)}</h1>
             <div class="project-meta-strip">
                 <div class="project-meta-item"><span class="project-meta-label">Location</span><span class="project-meta-value">${escapeHtml(location)}</span></div>
                 <div class="project-meta-item"><span class="project-meta-label">Year</span><span class="project-meta-value">${escapeHtml(year)}</span></div>
@@ -1390,11 +1391,9 @@
                 ${plateHtml}
                 <figcaption class="project-figure-caption">${escapeHtml(caption)}</figcaption>
             </figure>
-            <div class="site-post-content">${renderMarkdown($('proj-body').value)}</div>
+            <div class="site-post-content post-content">${renderMarkdown($('proj-body').value)}</div>
         `;
-        pageEl.querySelectorAll('.glossary-trigger').forEach((el) => {
-            el.addEventListener('click', (e) => { e.stopPropagation(); openPreviewPopup(el); });
-        });
+        applyPreviewDropCapAndPopups(pageEl.querySelector('.site-post-content'));
 
         const cardPlate = imgSrc
             ? `<div class="portfolio-plate has-image ${escapeHtml(ratio)} ${escapeHtml(tone)}"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" /></div>`
