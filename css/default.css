@@ -69,6 +69,19 @@ div#footer {
     text-align: right;
 }
 
+.footer-admin-link {
+    color: #888;
+    text-decoration: none;
+    border-bottom: 0.5px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+}
+
+.footer-admin-link:hover,
+.footer-admin-link:focus-visible {
+    color: #1f1e1b;
+    border-bottom-color: #555;
+}
+
 h1 {
     font-size: 2em;
     text-align: center;
