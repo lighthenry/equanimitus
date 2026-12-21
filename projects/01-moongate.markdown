@@ -15,3 +15,10 @@ nextUrl: /projects/02-timber-study-pavilion.html
 A dry-stone circular moongate built in Waterford, Ireland in July 2026 as part of **EASA Seanchaí**, the 46th European Architecture Students Assembly.
 
 Working as a tutor on the workshop, the project centred on dry-stone walling as a hands-on craft — translating a traditional building technique into a quiet freestanding threshold within the landscape.
+
+
+::: {.img-row .img-2}
+![](/images/stone-png.jpg)
+
+![](/images/screenshot-2026-12-21-132736-png.jpg)
+:::
