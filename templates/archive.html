@@ -1,6 +1,36 @@
-<h1>A history of posts </h1>
+<h1 class="contents-title">Table of Contents</h1>
 
+$partial("templates/dh-mark.html")$
 
-<section class="archive-body">
-	$partial("templates/post-list.html")$
-</section>
+<nav class="toc" aria-label="Table of Contents">
+    <section class="toc-book">
+        <h2 class="toc-book-heading">Essays &amp; Notes</h2>
+        <ol class="toc-chapters">
+            $for(postGroups)$
+            <li class="toc-chapter">
+                <div class="toc-chapter-heading">$year$</div>
+                <ol class="toc-entries">
+                    $for(posts)$
+                    <li class="toc-entry">
+                        <a href="$url$">$title$</a>
+                        <span class="toc-date">$dateShort$</span>
+                    </li>
+                    $endfor$
+                </ol>
+            </li>
+            $endfor$
+        </ol>
+    </section>
+
+    <section class="toc-book">
+        <h2 class="toc-book-heading">Portfolio</h2>
+        <ol class="toc-entries toc-entries-flat">
+            $for(projects)$
+            <li class="toc-entry">
+                <a href="$url$">$title$</a>
+                <span class="toc-date">$location$ &middot; $year$</span>
+            </li>
+            $endfor$
+        </ol>
+    </section>
+</nav>

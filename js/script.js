@@ -9,6 +9,17 @@ document.addEventListener("DOMContentLoaded", function () {
             paragraphs[0].classList.add('drop-cap-jerusalem');
         }
     }
+
+    // Place the DH monogram immediately beneath an opening H1 subtitle when present
+    var mark = document.querySelector('#content .dh-mark');
+    var firstPost = document.querySelector('#content .post-content');
+    if (mark && firstPost) {
+        var leadingH1 = firstPost.querySelector(':scope > h1:first-child, :scope > .dh-mark + h1');
+        if (leadingH1) {
+            leadingH1.insertAdjacentElement('afterend', mark);
+            leadingH1.classList.add('has-dh-mark');
+        }
+    }
 });
 
 

@@ -120,6 +120,169 @@ div.info {
     text-align: center;
 }
 
+/* Classical cursive DH monogram ornament placed before body prose */
+.dh-mark {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 22px auto 34px auto;
+    color: #1b1a17;
+    opacity: 0.96;
+}
+
+.dh-mark svg {
+    display: block;
+    width: 40px;
+    height: 22px;
+}
+
+h1:has(+ .dh-mark),
+h1.has-dh-mark {
+    margin-bottom: 18px;
+}
+
+.project-hero + .dh-mark {
+    margin: 26px auto 28px auto;
+}
+
+.info + .dh-mark {
+    margin: 4px auto 30px auto;
+}
+
+/* Table of Contents — bookish hierarchy echoing Readthesequences in restrained blacks */
+h1.contents-title {
+    margin-bottom: 16px;
+}
+
+.toc {
+    margin: 8px 0 42px 0;
+    color: #1b1a17;
+    counter-reset: toc-chapter toc-entry;
+}
+
+.toc-book {
+    margin: 0 0 38px 0;
+}
+
+.toc-book-heading {
+    font-size: 1.28rem;
+    font-weight: 500;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: #1b1a17;
+    margin: 0 0 14px 0;
+    padding: 0;
+    border: 0;
+}
+
+.toc-chapters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc-chapter {
+    margin: 0 0 22px 0;
+    counter-increment: toc-chapter;
+}
+
+.toc-chapter-heading {
+    position: relative;
+    padding-left: 1.75rem;
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: #1b1a17;
+    margin: 0 0 6px 0;
+}
+
+.toc-chapter-heading::before {
+    content: counter(toc-chapter, upper-alpha) ".";
+    position: absolute;
+    left: 0;
+    width: 1.4rem;
+    text-align: right;
+    color: #a8a6a0;
+    font-variant-numeric: oldstyle-nums;
+    font-weight: 400;
+}
+
+.toc-entries {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 3.35rem;
+}
+
+.toc-entries-flat {
+    padding-left: 1.75rem;
+    counter-reset: toc-portfolio;
+}
+
+.toc-entry {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 2.5px 0;
+    line-height: 1.52;
+    font-size: 1.06rem;
+    counter-increment: toc-entry;
+}
+
+.toc-entries-flat .toc-entry {
+    counter-increment: toc-portfolio;
+}
+
+.toc-entry::before {
+    content: counter(toc-entry) ".";
+    position: absolute;
+    left: -1.9rem;
+    width: 1.5rem;
+    text-align: right;
+    color: #b0aea8;
+    font-size: 0.96rem;
+    font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+.toc-entries-flat .toc-entry::before {
+    content: counter(toc-portfolio) ".";
+}
+
+.toc-entry a {
+    color: #1b1a17;
+    text-decoration: none;
+    border-bottom: 0.5px solid transparent;
+    transition: border-color 150ms ease, color 150ms ease;
+}
+
+.toc-entry a:hover,
+.toc-entry a:focus-visible {
+    color: #000;
+    border-bottom-color: #6b6861;
+}
+
+.toc-date {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    color: #9e9b93;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .toc-entries {
+        padding-left: 2.3rem;
+    }
+    .toc-entries-flat {
+        padding-left: 1.6rem;
+    }
+    .toc-entry {
+        flex-direction: column;
+        gap: 1px;
+        padding: 4px 0;
+    }
+}
+
 h3 {
     font-weight: 600;
 }
