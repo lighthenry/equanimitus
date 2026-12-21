@@ -1597,7 +1597,23 @@
         $('page-preview-heading').textContent = $('page-title').value.trim();
         const container = $('page-preview-content');
         if (state.editingPage?.isHtml) {
-            container.innerHTML = $('page-body').value.replace(/\$partial\([^)]*\)\$/g, '<p style="color:#888;text-align:center;font-style:italic">[Recent posts list inserted automatically]</p>');
+            container.innerHTML = $('page-body').value
+                .replace(/\$partial\("templates\/dh-mark\.html"\)\$/g, '<div style="text-align:center;color:#aaa;font-size:0.75rem;margin:10px 0 20px;font-style:italic">[DH monogram]</div>')
+                .replace(/\$partial\([^)]*\)\$/g, '<p style="color:#888;text-align:center;font-style:italic">[Recent posts list inserted automatically]</p>');
+            container.querySelectorAll('.glossary').forEach((el) => {
+                el.classList.add('glossary-trigger');
+                el.setAttribute('tabindex', '0');
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openPreviewPopup(el);
+                });
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openPreviewPopup(el);
+                    }
+                });
+            });
         } else {
             container.innerHTML = renderMarkdown($('page-body').value);
             applyPreviewDropCapAndPopups(container);
@@ -1834,9 +1850,22 @@
         }
     }
 
+    function isEditingHtmlPage(targetId) {
+        return targetId === 'page-body' && Boolean(state.editingPage?.isHtml);
+    }
+
     function buildGlossaryMarkdown() {
         const term = $('gl-term').value.trim() || 'term';
         const def = $('gl-def').value.trim();
+        if (isEditingHtmlPage(state.activeToolbarTarget)) {
+            const dataAttrs = [];
+            if (def) dataAttrs.push(`data-definition="${escapeHtml(def)}"`);
+            for (const [id, key] of [['gl-meta', 'meta'], ['gl-source', 'source'], ['gl-extra', 'extra'], ['gl-link', 'link'], ['gl-link-label', 'link-label']]) {
+                const v = $(id).value.trim();
+                if (v) dataAttrs.push(`data-${key}="${escapeHtml(v)}"`);
+            }
+            return `<span class="glossary" ${dataAttrs.join(' ')}>${escapeHtml(term)}</span>`;
+        }
         const attrs = [];
         if (def) attrs.push(`definition="${escapeAttr(def)}"`);
         for (const [id, key] of [['gl-meta', 'meta'], ['gl-source', 'source'], ['gl-extra', 'extra'], ['gl-link', 'link'], ['gl-link-label', 'link-label']]) {
@@ -1872,9 +1901,22 @@
     }
 
     function buildImageLayoutMarkdown() {
-        const { mode, items } = state.imageLayout;
+        const { mode, items, targetId } = state.imageLayout;
         const valid = items.filter(Boolean);
         if (!valid.length) return '';
+        if (isEditingHtmlPage(targetId)) {
+            const fig = (it, showCap) => {
+                const cap = String(it.alt || '').trim();
+                return `<figure><img src="${escapeHtml(it.sitePath)}" alt="${escapeHtml(cap)}" />${showCap && cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}</figure>`;
+            };
+            if (mode === 'row-3') {
+                return `\n\n<div class="img-row img-3">\n${valid.slice(0, 3).map((it) => fig(it, false)).join('\n')}\n</div>\n\n`;
+            }
+            if (mode === 'row-2') {
+                return `\n\n<div class="img-row img-2">\n${valid.slice(0, 2).map((it) => fig(it, true)).join('\n')}\n</div>\n\n`;
+            }
+            return `\n\n${valid.map((it) => fig(it, true)).join('\n\n')}\n\n`;
+        }
         const imgLine = (it) => `![${String(it.alt || '').replace(/[\[\]]/g, '')}](${it.sitePath})`;
         if (mode === 'row-3') {
             return `\n\n::: {.img-row .img-3}\n${valid.slice(0, 3).map(imgLine).join('\n')}\n:::\n\n`;
