@@ -1453,8 +1453,9 @@ code {
     padding: 4px 8px;
     background: #e7e5df;
     border-bottom: 1px solid #c6c3ba;
-    font-family: var(--ui);
+    font-family: var(--serif);
     font-size: 11px;
+    line-height: 1.4;
     font-weight: 600;
 }
 
@@ -1470,7 +1471,7 @@ code {
     line-height: 1;
 }
 
-.gwern-title { text-align: center; }
+.gwern-title { text-align: center; line-height: 1.4; padding: 2px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gwern-status-spacer { width: 20px; }
 .gwern-body { padding: 12px 16px 14px; }
 .gwern-heading {
