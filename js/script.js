@@ -5,8 +5,13 @@ document.addEventListener("DOMContentLoaded", function () {
     var posts = document.getElementsByClassName('post-content');
     for (var i = 0; i < posts.length; i++) {
         var paragraphs = posts[i].getElementsByTagName('p');
-        if (paragraphs.length > 0) {
-            paragraphs[0].classList.add('drop-cap-jerusalem');
+        for (var j = 0; j < paragraphs.length; j++) {
+            var p = paragraphs[j];
+            if (p.closest('.img-row')) continue;
+            if ((p.textContent || '').trim().length > 0) {
+                p.classList.add('drop-cap-jerusalem');
+                break;
+            }
         }
     }
 

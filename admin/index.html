@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./admin.css?v=1" />
+    <link rel="stylesheet" href="./admin.css?v=2" />
 </head>
 <body>
     <!-- SIGN-IN SCREEN -->
@@ -183,12 +183,18 @@
                     <button type="button" class="tb-btn" id="article-discard-draft" hidden>Discard local draft</button>
                 </div>
 
-                <div id="article-workspace" class="editor-workspace mode-split">
+                <div id="article-workspace" class="editor-workspace mode-split drop-host">
+                    <div class="drop-overlay" hidden>
+                        <div class="drop-overlay-box">
+                            <strong>Drop images onto the page</strong>
+                            <span>Choose Big, 3 across (no margins), or 2 across.</span>
+                        </div>
+                    </div>
                     <div class="pane pane-write">
                         <textarea
                             id="article-body"
                             class="editor-textarea"
-                            placeholder="Write your essay in Markdown...&#10;&#10;Tip: Select any word or phrase and click &ldquo;&#10022; Glossary&rdquo; to attach an interactive pop-frame note."
+                            placeholder="Write your essay in Markdown...&#10;&#10;Tip: Drag &amp; drop images right onto this page (or click Image) to pick Big, 3 across, or 2 across. Select any phrase and click &ldquo;&#10022; Glossary&rdquo; for a pop-frame note."
                             spellcheck="true"
                         ></textarea>
                     </div>
@@ -350,9 +356,18 @@
                                 <button type="button" class="tb-btn" data-action="quote">&ldquo;&rdquo;</button>
                                 <button type="button" class="tb-btn" data-action="ul">&bull; List</button>
                                 <button type="button" class="tb-btn" data-action="link">Link</button>
+                                <button type="button" class="tb-btn" data-action="image">Image</button>
                                 <button type="button" class="tb-btn tb-glossary" data-action="glossary">&#10022; Glossary</button>
                             </div>
-                            <textarea id="proj-body" class="editor-textarea compact-textarea" placeholder="Describe the site, brief, materials, and craft..."></textarea>
+                            <div id="proj-body-drop" class="drop-host">
+                                <div class="drop-overlay" hidden>
+                                    <div class="drop-overlay-box">
+                                        <strong>Drop images here</strong>
+                                        <span>Big, 3 across, or 2 across.</span>
+                                    </div>
+                                </div>
+                                <textarea id="proj-body" class="editor-textarea compact-textarea" placeholder="Describe the site, brief, materials, and craft... (drag images here to insert)"></textarea>
+                            </div>
                         </div>
                     </div>
 
@@ -410,9 +425,16 @@
                     <button type="button" class="tb-btn" data-action="italic"><em>I</em></button>
                     <button type="button" class="tb-btn" data-action="quote">&ldquo;&rdquo;</button>
                     <button type="button" class="tb-btn" data-action="link">Link</button>
+                    <button type="button" class="tb-btn" data-action="image">Image</button>
                     <button type="button" class="tb-btn tb-glossary" data-action="glossary">&#10022; Glossary</button>
                 </div>
-                <div class="editor-workspace mode-split">
+                <div id="page-workspace" class="editor-workspace mode-split drop-host">
+                    <div class="drop-overlay" hidden>
+                        <div class="drop-overlay-box">
+                            <strong>Drop images onto the page</strong>
+                            <span>Choose Big, 3 across (no margins), or 2 across.</span>
+                        </div>
+                    </div>
                     <div class="pane pane-write">
                         <textarea id="page-body" class="editor-textarea"></textarea>
                     </div>
@@ -514,20 +536,50 @@
         </div>
     </div>
 
-    <!-- IMAGE PICKER MODAL -->
+    <!-- IMAGE PICKER & LAYOUT MODAL -->
     <div id="image-modal" class="modal-backdrop" hidden>
         <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
             <div class="modal-head">
-                <h3 id="image-modal-title">Choose or Upload Image</h3>
+                <h3 id="image-modal-title">Insert Images</h3>
                 <button type="button" class="modal-close" data-close-modal="image-modal" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body-pad">
+                <div id="image-layout-section" hidden>
+                    <div class="field-label">Layout size</div>
+                    <div class="layout-picker" role="group" aria-label="Image layout size">
+                        <button type="button" class="layout-opt is-active" data-img-layout="big">
+                            <span class="layout-wire wireframe-1" aria-hidden="true"><span></span></span>
+                            <span class="layout-opt-text"><strong>A &middot; Big</strong><small>Full body width</small></span>
+                        </button>
+                        <button type="button" class="layout-opt" data-img-layout="row-3">
+                            <span class="layout-wire wireframe-3" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span class="layout-opt-text"><strong>B &middot; 3 across</strong><small>Flush, no margins</small></span>
+                        </button>
+                        <button type="button" class="layout-opt" data-img-layout="row-2">
+                            <span class="layout-wire wireframe-2" aria-hidden="true"><span></span><span></span></span>
+                            <span class="layout-opt-text"><strong>C &middot; 2 across</strong><small>Paired side by side</small></span>
+                        </button>
+                    </div>
+
+                    <div id="selected-images-wrap" class="selected-images-wrap">
+                        <div class="selected-images-head">
+                            <span class="field-label" style="margin:0">Selected images</span>
+                            <span id="selected-images-hint" class="field-hint" style="margin:0"></span>
+                        </div>
+                        <div id="selected-images-slots" class="selected-slots layout-big"></div>
+                    </div>
+                </div>
+
                 <div class="image-modal-upload">
-                    <input id="image-modal-file" type="file" accept="image/*" hidden />
-                    <button type="button" id="image-modal-upload-btn" class="btn btn-primary">+ Upload New Image</button>
-                    <input id="image-modal-alt" type="text" class="text-input" placeholder="Caption / alt text (optional, for articles)" />
+                    <input id="image-modal-file" type="file" accept="image/*" multiple hidden />
+                    <button type="button" id="image-modal-upload-btn" class="btn btn-primary">+ Upload Image(s)</button>
+                    <span class="field-hint" style="margin:0">Or select existing photos from your library below.</span>
                 </div>
                 <div id="image-modal-grid" class="media-grid compact-grid"></div>
+            </div>
+            <div id="image-modal-foot" class="modal-foot" hidden>
+                <button type="button" class="btn btn-quiet" data-close-modal="image-modal">Cancel</button>
+                <button type="button" id="image-modal-insert-btn" class="btn btn-primary">Insert into Page</button>
             </div>
         </div>
     </div>
@@ -584,6 +636,6 @@
 
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <script src="./admin.js?v=1"></script>
+    <script src="./admin.js?v=2"></script>
 </body>
 </html>
