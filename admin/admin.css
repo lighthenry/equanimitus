@@ -1676,10 +1676,8 @@ code {
 }
 
 .wireframe-1 { grid-template-columns: 1fr; }
-.wireframe-3 { grid-template-columns: repeat(3, 1fr); gap: 0; }
-.wireframe-3 span:nth-child(2) { background: #cac7bf; }
-.layout-opt.is-active .wireframe-3 span:nth-child(2) { background: #4a4740; }
-.wireframe-2 { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+.wireframe-3 { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.wireframe-2 { grid-template-columns: repeat(2, 1fr); gap: 3px; }
 
 .layout-opt-text {
     display: flex;
@@ -1709,25 +1707,18 @@ code {
 
 .selected-slots {
     display: grid;
-    gap: 10px;
+    gap: 6px;
 }
 
 .selected-slots.layout-big { grid-template-columns: 1fr; }
-.selected-slots.layout-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-.selected-slots.layout-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.selected-slots.layout-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.selected-slots.layout-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
 .slot-card {
     background: var(--surface);
     border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-}
-
-.selected-slots.layout-row-3 .slot-card {
-    border-right-width: 0;
-}
-.selected-slots.layout-row-3 .slot-card:last-child {
-    border-right-width: 1px;
 }
 
 .slot-thumb {
@@ -1861,12 +1852,12 @@ code {
 
 .site-post-content .img-row.img-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    gap: 6px;
 }
 
 .site-post-content .img-row.img-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 6px;
 }
 
 .site-post-content .img-row.img-3 figcaption {
@@ -1875,8 +1866,7 @@ code {
 
 @media (max-width: 600px) {
     .layout-picker { grid-template-columns: 1fr; }
-    .selected-slots.layout-row-3 { grid-template-columns: 1fr; gap: 8px; }
-    .selected-slots.layout-row-3 .slot-card { border-right-width: 1px; }
+    .selected-slots.layout-row-3 { grid-template-columns: 1fr; }
     .selected-slots.layout-row-2 { grid-template-columns: 1fr; }
 }
 
