@@ -1,6 +1,8 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
-import           Data.List (sortBy)
+import           Data.Char (isDigit)
+import           Data.List (groupBy, sortBy)
+import           Data.Maybe (fromMaybe)
 import           Data.Monoid (mappend)
 import           Data.Ord (comparing)
 import           Hakyll
@@ -63,9 +65,21 @@ main = hakyll $ do
         route idRoute
         compile $ do
             posts <- recentFirst =<< loadAll "posts/*"
+            taggedPosts <- mapM (\p -> do
+                yr <- getPostYear (itemIdentifier p)
+                return (yr, p)) posts
+            let grouped =
+                    map (\grp -> (fst (head grp), map snd grp)) $
+                    groupBy (\a b -> fst a == fst b) taggedPosts
+                groupCtx =
+                    field "year" (return . fst . itemBody) `mappend`
+                    listFieldWith "posts" contentsPostCtx (return . snd . itemBody)
+                groupItems = map makeItem grouped
+            projects <- sortBy (comparing itemIdentifier) <$> loadAll "projects/*"
             let archiveCtx =
-                    listField "posts" postCtx (return posts) `mappend`
-                    constField "title" "Archives"            `mappend`
+                    listField "postGroups" groupCtx (sequence groupItems) `mappend`
+                    listField "projects" defaultContext (return projects) `mappend`
+                    constField "title" "Contents"                         `mappend`
                     defaultContext
 
             makeItem ""
@@ -97,6 +111,23 @@ main = hakyll $ do
 
 
 --------------------------------------------------------------------------------
+getPostYear :: MonadMetadata m => Identifier -> m String
+getPostYear ident = do
+    mDate <- getMetadataField ident "date"
+    let fromMeta = case mDate of
+            Just d | length d >= 4 && all isDigit (take 4 d) -> Just (take 4 d)
+            _ -> Nothing
+        fname = reverse $ takeWhile (/= '/') $ reverse (toFilePath ident)
+        fromFile = if length fname >= 4 && all isDigit (take 4 fname)
+                   then take 4 fname
+                   else "Other"
+    return $ fromMaybe fromFile fromMeta
+
+contentsPostCtx :: Context String
+contentsPostCtx =
+    dateField "dateShort" "%b %e" `mappend`
+    postCtx
+
 postCtx :: Context String
 postCtx =
     dateField "date" "%B %e, %Y" `mappend`
