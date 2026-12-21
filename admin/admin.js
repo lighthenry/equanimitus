@@ -36,10 +36,18 @@
         editingProject: null,   // { isNew, originalPath, sha, meta, body, dirty, pendingImage }
         editingPage: null,      // { path, sha, meta, body, dirty, live, isHtml }
         pendingArticleImages: {}, // { '/images/foo.jpg': { repoPath, base64, dataUrl, mime } }
+        pendingProjectBodyImages: {},
+        pendingPageImages: {},
 
         activeToolbarTarget: 'article-body',
         imageModalCallback: null,
         imageModalMode: 'article',
+        imageLayout: {
+            active: false,
+            targetId: 'article-body',
+            mode: 'big', // 'big' | 'row-3' | 'row-2'
+            items: [],   // [{ name, repoPath, sitePath, dataUrl, alt, payload? }]
+        },
         deployTimer: null,
         autosaveTimer: null,
     };
@@ -106,6 +114,8 @@
         const s = String(src ?? '').trim();
         if (!s) return '';
         if (state.pendingArticleImages[s]) return state.pendingArticleImages[s].dataUrl;
+        if (state.pendingProjectBodyImages[s]) return state.pendingProjectBodyImages[s].dataUrl;
+        if (state.pendingPageImages[s]) return state.pendingPageImages[s].dataUrl;
         if (state.editingProject && state.editingProject.pendingImage && state.editingProject.pendingImage.sitePath === s) {
             return state.editingProject.pendingImage.dataUrl;
         }
@@ -470,6 +480,22 @@
                 continue;
             }
 
+            // Fenced div (e.g. ::: {.img-row .img-3} ... :::)
+            const divOpen = /^:::\s*\{([^}]*)\}\s*$/.exec(line.trim());
+            if (divOpen) {
+                const classes = (divOpen[1].match(/\.[a-zA-Z0-9_-]+/g) || []).map((c) => c.slice(1));
+                const innerLines = [];
+                i++;
+                while (i < lines.length && !/^:::\s*$/.test(lines[i].trim())) {
+                    innerLines.push(lines[i]);
+                    i++;
+                }
+                i++;
+                const safeCls = classes.filter((c) => /^(img-row|img-2|img-3)$/.test(c)).join(' ');
+                out.push(`<div class="${escapeHtml(safeCls)}">${renderMarkdown(innerLines.join('\n'))}</div>`);
+                continue;
+            }
+
             // Horizontal rule
             if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)) {
                 out.push('<hr />');
@@ -541,7 +567,8 @@
                 !/^\s*>/.test(lines[i]) &&
                 !/^\s*[-*+]\s+/.test(lines[i]) &&
                 !/^\s*\d+\.\s+/.test(lines[i]) &&
-                !/^```/.test(lines[i].trim())
+                !/^```/.test(lines[i].trim()) &&
+                !/^:::/.test(lines[i].trim())
             ) {
                 if (pLines.length > 0 && i + 1 < lines.length && (/^=+\s*$/.test(lines[i + 1].trim()) || /^-+\s*$/.test(lines[i + 1].trim()))) {
                     break;
@@ -549,15 +576,31 @@
                 pLines.push(lines[i]);
                 i++;
             }
-            out.push(`<p>${pLines.map(renderInline).join('<br />')}</p>`);
+            const figMatch = pLines.length === 1 && /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(pLines[0].trim());
+            if (figMatch) {
+                const safeSrc = sanitizeUrl(resolveSiteAsset(figMatch[2]));
+                if (safeSrc) {
+                    const cap = figMatch[1].trim();
+                    out.push(`<figure><img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(cap)}" loading="lazy" />${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}</figure>`);
+                    continue;
+                }
+            }
+            const allImgs = pLines.length > 0 && pLines.every((pl) => /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.test(pl.trim()));
+            out.push(`<p>${pLines.map(renderInline).join(allImgs ? '\n' : '<br />')}</p>`);
         }
 
         return out.join('\n');
     }
 
     function applyPreviewDropCapAndPopups(container) {
-        const firstP = container.querySelector('p');
-        if (firstP) firstP.classList.add('drop-cap-jerusalem');
+        const paragraphs = container.querySelectorAll('p');
+        for (const p of paragraphs) {
+            if (p.closest('.img-row')) continue;
+            if ((p.textContent || '').trim().length > 0) {
+                p.classList.add('drop-cap-jerusalem');
+                break;
+            }
+        }
         container.querySelectorAll('.glossary-trigger').forEach((el) => {
             el.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1240,6 +1283,7 @@
     function openProjectEditor(proj = null) {
         const isNew = !proj;
         const nextNum = String(state.projects.length + 1).padStart(2, '0');
+        state.pendingProjectBodyImages = {};
         state.editingProject = {
             isNew,
             originalPath: proj ? proj.path : null,
@@ -1422,6 +1466,10 @@
             if (state.editingProject.pendingImage) {
                 changes.push({ path: state.editingProject.pendingImage.repoPath, base64: state.editingProject.pendingImage.base64 });
             }
+            const bodyImgs = Object.values(state.pendingProjectBodyImages);
+            for (const bi of bodyImgs) {
+                changes.push({ path: bi.repoPath, base64: bi.base64 });
+            }
             if (isRename) changes.push({ path: state.editingProject.originalPath, delete: true });
             changes.push({ path: targetPath, content });
 
@@ -1442,14 +1490,15 @@
                 commitUrl = res?.commit?.html_url || '';
             }
 
-            // Keep uploaded image preview visible immediately before Pages finishes rebuilding
-            if (state.editingProject.pendingImage) {
-                const pi = state.editingProject.pendingImage;
+            // Keep uploaded image previews visible immediately before Pages finishes rebuilding
+            const cacheList = bodyImgs.slice();
+            if (state.editingProject.pendingImage) cacheList.push(state.editingProject.pendingImage);
+            for (const pi of cacheList) {
                 const existing = state.media.find((m) => m.path === pi.repoPath);
                 if (existing) existing.dataUrl = pi.dataUrl;
                 else state.media.push({ name: pi.filename, path: pi.repoPath, sha: '', size: pi.size, dataUrl: pi.dataUrl });
             }
-
+            state.pendingProjectBodyImages = {};
             state.editingProject.pendingImage = null;
             state.editingProject.isNew = false;
             state.editingProject.originalPath = targetPath;
@@ -1530,6 +1579,7 @@
             const raw = base64ToUtf8(detail.content);
             const { meta, body } = parseFrontmatter(raw);
             const isHtml = pageDef.path.endsWith('.html');
+            state.pendingPageImages = {};
             state.editingPage = { path: pageDef.path, sha: detail.sha, meta, body, dirty: false, live: pageDef.live, isHtml };
             $('page-path-label').textContent = pageDef.path;
             $('page-title').value = meta.title || pageDef.label;
@@ -1562,17 +1612,36 @@
         btn.disabled = true;
         btn.textContent = 'Publishing…';
         try {
-            const res = await ghPutFile(
-                state.editingPage.path,
-                utf8ToBase64(content),
-                `Update page: ${meta.title || state.editingPage.path}`,
-                state.editingPage.sha
-            );
-            state.editingPage.sha = res?.content?.sha;
+            const pageImgs = Object.values(state.pendingPageImages);
+            let commitUrl = '';
+            if (pageImgs.length > 0) {
+                const changes = pageImgs.map((img) => ({ path: img.repoPath, base64: img.base64 }));
+                changes.push({ path: state.editingPage.path, content });
+                const commit = await ghAtomicCommit(`Update page: ${meta.title || state.editingPage.path}`, changes);
+                commitUrl = commit.html_url;
+                for (const pi of pageImgs) {
+                    const existing = state.media.find((m) => m.path === pi.repoPath);
+                    if (existing) existing.dataUrl = pi.dataUrl;
+                    else state.media.push({ name: pi.filename, path: pi.repoPath, sha: '', size: pi.size, dataUrl: pi.dataUrl });
+                }
+                state.pendingPageImages = {};
+                const refreshed = await ghGetContents(state.editingPage.path);
+                state.editingPage.sha = refreshed.sha;
+            } else {
+                const res = await ghPutFile(
+                    state.editingPage.path,
+                    utf8ToBase64(content),
+                    `Update page: ${meta.title || state.editingPage.path}`,
+                    state.editingPage.sha
+                );
+                state.editingPage.sha = res?.content?.sha;
+                commitUrl = res?.commit?.html_url || '';
+            }
             state.editingPage.dirty = false;
             $('page-dirty-badge').hidden = true;
+            await loadMedia();
             scheduleDeployCheck();
-            toast(`Published ${state.editingPage.path}.`, { type: 'ok', linkUrl: res?.commit?.html_url, linkLabel: 'View commit →' });
+            toast(`Published ${state.editingPage.path}.`, { type: 'ok', linkUrl: commitUrl, linkLabel: 'View commit →' });
         } catch (err) {
             toast(`Save failed: ${err.message}`, { type: 'error' });
         } finally {
@@ -1745,13 +1814,7 @@
                 break;
             }
             case 'image': {
-                state.imageModalMode = targetId === 'article-body' ? 'article' : 'immediate';
-                openImageModal((picked) => {
-                    const alt = $('image-modal-alt').value.trim() || picked.name.replace(/\.[^.]+$/, '').replace(/-/g, ' ');
-                    const path = picked.sitePath || '/' + picked.path;
-                    insertAroundSelection(ta, `![${alt}](${path})`, '', '');
-                    closeModal('image-modal');
-                });
+                openImageLayoutModal(targetId, []);
                 break;
             }
             case 'glossary': {
@@ -1801,13 +1864,221 @@
         $('gl-prev-code').textContent = buildGlossaryMarkdown();
     }
 
+    function stageBodyImage(targetId, item) {
+        if (!item.payload) return;
+        if (targetId === 'article-body') state.pendingArticleImages[item.sitePath] = item.payload;
+        else if (targetId === 'proj-body') state.pendingProjectBodyImages[item.sitePath] = item.payload;
+        else if (targetId === 'page-body') state.pendingPageImages[item.sitePath] = item.payload;
+    }
+
+    function buildImageLayoutMarkdown() {
+        const { mode, items } = state.imageLayout;
+        const valid = items.filter(Boolean);
+        if (!valid.length) return '';
+        const imgLine = (it) => `![${String(it.alt || '').replace(/[\[\]]/g, '')}](${it.sitePath})`;
+        if (mode === 'row-3') {
+            return `\n\n::: {.img-row .img-3}\n${valid.slice(0, 3).map(imgLine).join('\n')}\n:::\n\n`;
+        }
+        if (mode === 'row-2') {
+            return `\n\n::: {.img-row .img-2}\n${valid.slice(0, 2).map(imgLine).join('\n\n')}\n:::\n\n`;
+        }
+        return `\n\n${valid.map(imgLine).join('\n\n')}\n\n`;
+    }
+
+    function renderImageLayoutSlots() {
+        const { mode, items } = state.imageLayout;
+        document.querySelectorAll('.layout-opt').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.imgLayout === mode);
+        });
+        const slotsEl = $('selected-images-slots');
+        slotsEl.className = `selected-slots layout-${mode}`;
+        slotsEl.innerHTML = '';
+
+        const targetCount = mode === 'row-3' ? 3 : mode === 'row-2' ? 2 : Math.max(1, items.length);
+        const hintMap = {
+            big: 'Full width across the text column.',
+            'row-3': '3 images flush across the width (no margins).',
+            'row-2': '2 images side by side across the width.',
+        };
+        $('selected-images-hint').textContent = hintMap[mode] || '';
+
+        for (let idx = 0; idx < targetCount; idx++) {
+            const item = items[idx];
+            if (!item) {
+                const empty = document.createElement('button');
+                empty.type = 'button';
+                empty.className = 'slot-empty';
+                empty.innerHTML = `<span>+ Add image</span><small>Slot ${idx + 1}</small>`;
+                empty.addEventListener('click', () => $('image-modal-file').click());
+                slotsEl.appendChild(empty);
+                continue;
+            }
+            const card = document.createElement('div');
+            card.className = 'slot-card';
+            const thumb = document.createElement('div');
+            thumb.className = 'slot-thumb';
+            const img = document.createElement('img');
+            img.src = item.dataUrl || resolveSiteAsset(item.sitePath);
+            img.alt = item.alt || item.name;
+            thumb.appendChild(img);
+
+            const ctrls = document.createElement('div');
+            ctrls.className = 'slot-controls';
+            const leftBtn = document.createElement('button');
+            leftBtn.type = 'button';
+            leftBtn.textContent = '←';
+            leftBtn.title = 'Move left';
+            leftBtn.disabled = idx === 0;
+            leftBtn.addEventListener('click', () => {
+                const tmp = items[idx - 1];
+                items[idx - 1] = items[idx];
+                items[idx] = tmp;
+                renderImageLayoutSlots();
+            });
+            const rightBtn = document.createElement('button');
+            rightBtn.type = 'button';
+            rightBtn.textContent = '→';
+            rightBtn.title = 'Move right';
+            rightBtn.disabled = idx >= items.length - 1;
+            rightBtn.addEventListener('click', () => {
+                const tmp = items[idx + 1];
+                items[idx + 1] = items[idx];
+                items[idx] = tmp;
+                renderImageLayoutSlots();
+            });
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.textContent = '×';
+            rmBtn.title = 'Remove';
+            rmBtn.addEventListener('click', () => {
+                items.splice(idx, 1);
+                renderImageLayoutSlots();
+            });
+            ctrls.appendChild(leftBtn);
+            ctrls.appendChild(rightBtn);
+            ctrls.appendChild(rmBtn);
+            thumb.appendChild(ctrls);
+
+            const cap = document.createElement('input');
+            cap.type = 'text';
+            cap.className = 'slot-caption-input';
+            cap.placeholder = mode === 'row-3' ? 'Alt text (optional)' : 'Caption / alt text (optional)';
+            cap.value = item.alt || '';
+            cap.addEventListener('input', () => { item.alt = cap.value; });
+
+            card.appendChild(thumb);
+            card.appendChild(cap);
+            slotsEl.appendChild(card);
+        }
+
+        const insertBtn = $('image-modal-insert-btn');
+        insertBtn.disabled = items.length === 0;
+        const labelCount = mode === 'row-3' ? Math.min(3, items.length) : mode === 'row-2' ? Math.min(2, items.length) : items.length;
+        insertBtn.textContent = labelCount > 0 ? `Insert ${labelCount} Image${labelCount > 1 ? 's' : ''}` : 'Insert into Page';
+    }
+
+    async function openImageLayoutModal(targetId, initialFiles = []) {
+        state.imageLayout.active = true;
+        state.imageLayout.targetId = targetId;
+        state.imageLayout.items = [];
+        state.imageModalMode = targetId === 'article-body' ? 'article' : targetId === 'proj-body' ? 'project-body' : 'page';
+        state.imageModalCallback = null;
+
+        if (initialFiles.length) {
+            for (const f of initialFiles) {
+                try {
+                    const payload = await readFileAsImagePayload(f, state.prefs.optimiseMedia);
+                    const repoPath = `images/${payload.filename}`;
+                    const sitePath = `/${repoPath}`;
+                    state.imageLayout.items.push({
+                        name: payload.filename,
+                        repoPath,
+                        sitePath,
+                        dataUrl: payload.dataUrl,
+                        alt: '',
+                        payload: { ...payload, repoPath, sitePath },
+                    });
+                } catch (err) {
+                    toast(`Could not read ${f.name}: ${err.message}`, { type: 'error' });
+                }
+            }
+        }
+
+        const count = state.imageLayout.items.length;
+        state.imageLayout.mode = count >= 3 ? 'row-3' : count === 2 ? 'row-2' : 'big';
+
+        $('image-modal-title').textContent = 'Insert Images';
+        $('image-layout-section').hidden = false;
+        $('image-modal-foot').hidden = false;
+        renderImageLayoutSlots();
+        renderMediaGrid('image-modal-grid', (item) => {
+            const sitePath = item.sitePath || '/' + item.path;
+            const max = state.imageLayout.mode === 'row-3' ? 3 : state.imageLayout.mode === 'row-2' ? 2 : 12;
+            if (state.imageLayout.items.length >= max && (state.imageLayout.mode === 'row-2' || state.imageLayout.mode === 'row-3')) {
+                toast(`This layout fits ${max} images. Remove one first or switch layout.`, { type: 'error' });
+                return;
+            }
+            state.imageLayout.items.push({
+                name: item.name,
+                repoPath: item.path,
+                sitePath,
+                dataUrl: item.dataUrl || '',
+                alt: '',
+                payload: null,
+            });
+            renderImageLayoutSlots();
+        });
+        openModal('image-modal');
+    }
+
     function openImageModal(onPick) {
+        state.imageLayout.active = false;
         state.imageModalCallback = onPick;
-        $('image-modal-alt').value = '';
+        $('image-modal-title').textContent = 'Choose or Upload Image';
+        $('image-layout-section').hidden = true;
+        $('image-modal-foot').hidden = true;
         renderMediaGrid('image-modal-grid', (item) => {
             if (state.imageModalCallback) state.imageModalCallback(item);
         });
         openModal('image-modal');
+    }
+
+    function bindEditorDropZone(hostId, targetId) {
+        const host = $(hostId);
+        if (!host) return;
+        const overlay = host.querySelector('.drop-overlay');
+        let depth = 0;
+
+        const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+
+        host.addEventListener('dragenter', (e) => {
+            if (!hasFiles(e)) return;
+            e.preventDefault();
+            depth++;
+            if (overlay) overlay.hidden = false;
+        });
+        host.addEventListener('dragover', (e) => {
+            if (!hasFiles(e)) return;
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+        });
+        host.addEventListener('dragleave', (e) => {
+            if (!hasFiles(e)) return;
+            depth = Math.max(0, depth - 1);
+            if (depth === 0 && overlay) overlay.hidden = true;
+        });
+        host.addEventListener('drop', (e) => {
+            if (!hasFiles(e)) return;
+            e.preventDefault();
+            depth = 0;
+            if (overlay) overlay.hidden = true;
+            const imgFiles = Array.from(e.dataTransfer.files || []).filter((f) => f.type.startsWith('image/'));
+            if (!imgFiles.length) {
+                toast('Please drop image files (JPEG, PNG, WebP, GIF, SVG).', { type: 'error' });
+                return;
+            }
+            openImageLayoutModal(targetId, imgFiles);
+        });
     }
 
     function openModal(id) {
@@ -2067,21 +2338,64 @@
             uploadMediaFiles(e.dataTransfer.files);
         });
 
-        // Image picker modal upload
+        // Editor drag-and-drop image zones (articles, project narrative, core pages)
+        bindEditorDropZone('article-workspace', 'article-body');
+        bindEditorDropZone('proj-body-drop', 'proj-body');
+        bindEditorDropZone('page-workspace', 'page-body');
+
+        // Layout picker buttons (A: Big, B: 3 across, C: 2 across)
+        document.querySelectorAll('.layout-opt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.imageLayout.mode = btn.dataset.imgLayout;
+                renderImageLayoutSlots();
+            });
+        });
+
+        // Insert selected image layout into target editor
+        $('image-modal-insert-btn').addEventListener('click', () => {
+            const { targetId, items, mode } = state.imageLayout;
+            const ta = $(targetId);
+            if (!ta || !items.length) return;
+            const used = mode === 'row-3' ? items.slice(0, 3) : mode === 'row-2' ? items.slice(0, 2) : items;
+            for (const it of used) stageBodyImage(targetId, it);
+            const snippet = buildImageLayoutMarkdown();
+            insertAroundSelection(ta, snippet, '', '');
+            closeModal('image-modal');
+            toast(`Added ${used.length} image${used.length > 1 ? 's' : ''} (${mode === 'row-3' ? '3 across, flush' : mode === 'row-2' ? '2 across' : 'Big'}). Publish to push live.`, { type: 'ok' });
+        });
+
+        // Image picker modal upload (supports multiple files)
         $('image-modal-upload-btn').addEventListener('click', () => $('image-modal-file').click());
         $('image-modal-file').addEventListener('change', async (e) => {
-            const file = e.target.files?.[0];
+            const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
             e.target.value = '';
-            if (!file) return;
+            if (!files.length) return;
             try {
+                if (state.imageLayout.active) {
+                    for (const file of files) {
+                        const payload = await readFileAsImagePayload(file, state.prefs.optimiseMedia);
+                        const repoPath = `images/${payload.filename}`;
+                        const sitePath = `/${repoPath}`;
+                        state.imageLayout.items.push({
+                            name: payload.filename,
+                            repoPath,
+                            sitePath,
+                            dataUrl: payload.dataUrl,
+                            alt: '',
+                            payload: { ...payload, repoPath, sitePath },
+                        });
+                    }
+                    renderImageLayoutSlots();
+                    return;
+                }
+
+                // Single-image cover picker mode (Portfolio project cover photo)
+                const file = files[0];
                 const payload = await readFileAsImagePayload(file, state.prefs.optimiseMedia);
                 const repoPath = `images/${payload.filename}`;
                 const sitePath = `/${repoPath}`;
                 let isPending = false;
-                if (state.imageModalMode === 'article' && state.editingArticle) {
-                    state.pendingArticleImages[sitePath] = { ...payload, repoPath, sitePath };
-                    isPending = true;
-                } else if (state.imageModalMode === 'project' && state.editingProject) {
+                if (state.imageModalMode === 'project' && state.editingProject) {
                     state.editingProject.pendingImage = { ...payload, repoPath, sitePath };
                     isPending = true;
                 } else {
