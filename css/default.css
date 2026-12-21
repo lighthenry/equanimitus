@@ -935,8 +935,7 @@ h3 {
 }
 
 .project-body p {
-    margin: 0 0 1.15em 0;
-    line-height: 1.58;
+    margin: 1em 0;
 }
 
 .project-gallery {
