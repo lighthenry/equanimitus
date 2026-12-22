@@ -9,7 +9,7 @@ This site serves as a collection of my attempts at investigating human nature. I
 
 I trained as an architect and have worked on construction projects of varying scales. Much of that work involves communicating an idea that, at first, exists only in your own mind. The vision in your head is never quite the vision in someone else's. Finding the words, drawings and details to make it understood requires patience, clarity & care. Writing here is an extension of that same effort: an attempt to distil the thoughts in my head, the lessons I have learnt, and the questions I have yet to answer.
 
-Dan Holy is a name I write under. I like to keep a little of my life private, while allowing the ideas themselves to be open to examination.
+I write under my own name, Daniel Holman. I like the ideas published here to stand plainly on their own merits, open to examination and revision.
 
 My interest in mindset comes from wanting to close the distance between intention and action. It is easy to feel inspired by an idea; the more interesting question is what becomes of it on an ordinary day. How do we return to the work when enthusiasm fades? How do we remain curious when something challenges us? How do we pursue something meaningful with a little more equanimity and a little less fear of getting it wrong?
 
