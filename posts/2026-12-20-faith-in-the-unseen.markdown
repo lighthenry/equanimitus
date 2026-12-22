@@ -3,7 +3,7 @@ title: Faith
 date: 2026-12-20
 ---
 
-AN INSPECTION OF MINDSET
+An Inspection of Mindset
 =======================
 
 I am an architect. Each building I have ever worked on begins in a space no one else can visit. Long before ground is broken, or models are made, is a picture suspended carefully in the mind. On that barren, forgotten site, the rain falls, and little suggests a beautiful building will ever stand. Yet the cogs turn, things begin to happen - actions are carried out solely on the strength of a conviction arrived at before the proof.
