@@ -14,9 +14,9 @@ nextUrl: /projects/02-timber-study-pavilion.html
 
 A dry-stone circular moongate built in Waterford, Ireland in July 2026 as part of [EASA Seanchaí]{.glossary definition="The 46th European Architecture Students’ Assembly, held in Waterford, Ireland from 26 July to 9 August 2026 around the theme of storytelling, shared craft, and temporary communities of making." meta="Assembly" source="Waterford, Ireland · July–August 2026" extra="Traditionally, the seanchaí was a keeper and teller of stories passing knowledge between generations and places." link="https://www.type.ie/blog/how-stories-take-place" link-label="Read the Type review"}, the 46th European Architecture Students Assembly.
 
-Working as a tutor on the workshop alongside [NAMES], the project centred on dry-stone walling as a hands-on craft — translating a traditional building technique into a quiet freestanding threshold within the landscape.
+Working as a tutor on the workshop, the project centred on dry-stone walling as a hands-on craft — translating a traditional building technique into a quiet freestanding threshold within the landscape.
 
-The workshop was later featured in Liza Goncharenko’s review [*How stories take place*](https://www.type.ie/blog/how-stories-take-place) (*Type*, August 2026), which reflects on EASA Seanchaí’s temporary community of making and describes the stone arch as a craft-based story left embedded in the site.
+The workshop was later featured in [*How stories take place*](https://www.type.ie/blog/how-stories-take-place) (*Type*, August 2026), which reflects on EASA Seanchaí’s temporary community of making and describes the stone arch as a craft-based story left embedded in the site.
 
 
 ::: {.img-row .img-2}
