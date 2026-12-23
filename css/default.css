@@ -28,19 +28,39 @@ p {
     -ms-hyphens: auto;
 }
 
-.quote {
-    margin-left: 30px;
-    margin-right: 30px;
+.quote,
+blockquote {
+    margin: 1.2em 30px;
     color: gray;
     font-style: italic;
-    border-left: 3px solid lightgray; /* Change the color as needed */
+    border-left: 3px solid lightgray;
     padding-left: 10px;
+}
 
+blockquote p {
+    margin: 0;
+}
+
+blockquote p + p {
+    margin-top: 0.7em;
+}
+
+blockquote em {
+    font-style: normal;
 }
 
 .quote-author {
     text-align: right;
-    margin-right: 30px;
+    margin: 0.45em 30px 1.25em 30px;
+    font-style: normal;
+}
+
+blockquote + .quote-author {
+    margin-top: -0.55em;
+}
+
+.quote-author em {
+    font-style: italic;
 }
 
 div#header {
@@ -1068,7 +1088,8 @@ html[data-theme="dark"] div.info {
     color: #7c7870;
 }
 
-html[data-theme="dark"] .quote {
+html[data-theme="dark"] .quote,
+html[data-theme="dark"] blockquote {
     color: #a6a197;
     border-left-color: #46433c;
 }

@@ -18,7 +18,7 @@ This essay is a short statement of what I build and why. Across a dry-stone arch
 
 In June 2019, writing about how crisis decisions actually fail inside government, Dominic Cummings put his finger on a blind spot that applies just as cleanly to architecture practices, developers, and start-ups:
 
-> “There has clearly been no attempt to learn from our best examples about how to use the room as a tool.”
+> “There has clearly been no attempt to learn from our best examples about how to use the room as a tool.” — Dominic Cummings, June 2019
 
 Walk into a typical council planning chamber, a hospital project review, or a commercial design crit. A dozen people sit around a heavy table looking at static PDFs frozen three weeks earlier. Screens hang on the wall as an afterthought. Half the room is answering email; the other half is debating a number nobody in the room can recalculate live. If someone asks *"What happens to walking times if we swap outpatients with diagnostics?"*, the answer arrives next Thursday as a revised slide deck.
 

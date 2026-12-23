@@ -882,10 +882,33 @@ code {
 }
 
 .site-post-content blockquote {
-    margin: 1.2em 24px;
-    padding-left: 14px;
-    border-left: 2px solid #c5c2b9;
-    color: #4f4d47;
+    margin: 1.2em 30px;
+    padding-left: 10px;
+    border-left: 3px solid lightgray;
+    color: gray;
+    font-style: italic;
+}
+
+.site-post-content blockquote p {
+    margin: 0;
+}
+
+.site-post-content blockquote p + p {
+    margin-top: 0.7em;
+}
+
+.site-post-content blockquote em {
+    font-style: normal;
+}
+
+.site-post-content .quote-author {
+    text-align: right;
+    margin: -0.55em 30px 1.25em 30px;
+    color: #000;
+    font-style: normal;
+}
+
+.site-post-content .quote-author em {
     font-style: italic;
 }
 

@@ -25,6 +25,66 @@ document.addEventListener("DOMContentLoaded", function () {
             leadingH1.classList.add('has-dh-mark');
         }
     }
+
+    // Move trailing "— Author" attributions out of blockquotes into .quote-author beneath them,
+    // matching the Home page quote presentation while keeping Markdown source plain.
+    var quotes = document.querySelectorAll('.post-content blockquote, .project-body blockquote');
+    for (var q = 0; q < quotes.length; q++) {
+        var bq = quotes[q];
+        if (bq.nextElementSibling && bq.nextElementSibling.classList.contains('quote-author')) continue;
+        var lastP = bq.querySelector(':scope > p:last-child');
+        if (!lastP) continue;
+        var nodes = Array.from(lastP.childNodes);
+        var splitIdx = -1;
+        var splitOffset = -1;
+        var markerLen = 0;
+        for (var n = nodes.length - 1; n >= 0; n--) {
+            if (nodes[n].nodeType !== 3) continue;
+            var txt = nodes[n].nodeValue;
+            // Match " — Author" or " – Author" appearing after a closing quote or line break
+            var m = txt.match(/(?:[”"’']\s+|\r?\n\s*)([—–]\s+)/);
+            if (m && txt.lastIndexOf(m[1]) >= 0) {
+                var dashPos = txt.indexOf(m[1], m.index);
+                splitIdx = n;
+                splitOffset = dashPos;
+                markerLen = m[1].length;
+                break;
+            }
+            // Or a text node starting directly with "— " right after a <br> or line end
+            var mStart = txt.match(/^([—–]\s+)/);
+            if (mStart && n > 0 && nodes[n - 1].nodeName === 'BR') {
+                splitIdx = n;
+                splitOffset = 0;
+                markerLen = mStart[1].length;
+                break;
+            }
+        }
+        if (splitIdx === -1) continue;
+
+        var targetNode = nodes[splitIdx];
+        var beforeText = targetNode.nodeValue.slice(0, splitOffset).replace(/\s+$/, '');
+        var afterText = targetNode.nodeValue.slice(splitOffset + markerLen);
+        var authorP = document.createElement('p');
+        authorP.className = 'quote-author';
+        if (afterText.length > 0) {
+            authorP.appendChild(document.createTextNode(afterText));
+        }
+        for (var k = splitIdx + 1; k < nodes.length; k++) {
+            authorP.appendChild(nodes[k]);
+        }
+        if (beforeText.length > 0) {
+            targetNode.nodeValue = beforeText;
+        } else {
+            lastP.removeChild(targetNode);
+            if (lastP.lastChild && lastP.lastChild.nodeName === 'BR') {
+                lastP.removeChild(lastP.lastChild);
+            }
+        }
+        // Only insert if non-empty attribution remains
+        if ((authorP.textContent || '').trim().length > 0) {
+            bq.insertAdjacentElement('afterend', authorP);
+        }
+    }
 });
 
 

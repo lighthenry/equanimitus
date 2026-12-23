@@ -615,6 +615,56 @@
                 }
             });
         });
+        container.querySelectorAll('blockquote').forEach((bq) => {
+            if (bq.nextElementSibling && bq.nextElementSibling.classList.contains('quote-author')) return;
+            const lastP = bq.querySelector(':scope > p:last-child');
+            if (!lastP) return;
+            const nodes = Array.from(lastP.childNodes);
+            let splitIdx = -1;
+            let splitOffset = -1;
+            let markerLen = 0;
+            for (let n = nodes.length - 1; n >= 0; n--) {
+                if (nodes[n].nodeType !== 3) continue;
+                const txt = nodes[n].nodeValue;
+                const m = txt.match(/(?:[”"’']\s+|\r?\n\s*)([—–]\s+)/);
+                if (m) {
+                    splitIdx = n;
+                    splitOffset = txt.indexOf(m[1], m.index);
+                    markerLen = m[1].length;
+                    break;
+                }
+                const mStart = txt.match(/^([—–]\s+)/);
+                if (mStart && n > 0 && nodes[n - 1].nodeName === 'BR') {
+                    splitIdx = n;
+                    splitOffset = 0;
+                    markerLen = mStart[1].length;
+                    break;
+                }
+            }
+            if (splitIdx === -1) return;
+            const targetNode = nodes[splitIdx];
+            const beforeText = targetNode.nodeValue.slice(0, splitOffset).replace(/\s+$/, '');
+            const afterText = targetNode.nodeValue.slice(splitOffset + markerLen);
+            const authorP = document.createElement('p');
+            authorP.className = 'quote-author';
+            if (afterText.length > 0) {
+                authorP.appendChild(document.createTextNode(afterText));
+            }
+            for (let k = splitIdx + 1; k < nodes.length; k++) {
+                authorP.appendChild(nodes[k]);
+            }
+            if (beforeText.length > 0) {
+                targetNode.nodeValue = beforeText;
+            } else {
+                lastP.removeChild(targetNode);
+                if (lastP.lastChild && lastP.lastChild.nodeName === 'BR') {
+                    lastP.removeChild(lastP.lastChild);
+                }
+            }
+            if ((authorP.textContent || '').trim().length > 0) {
+                bq.insertAdjacentElement('afterend', authorP);
+            }
+        });
     }
 
     function openPreviewPopup(el) {

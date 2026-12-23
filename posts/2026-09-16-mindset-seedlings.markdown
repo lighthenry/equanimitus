@@ -25,7 +25,7 @@ It is wise to begin & end the day with a little room for gratitude. Before the d
 
 ### The concept you hold of yourself
 
-> *“There is no other way to change in this world. ‘I am the way’. My ‘I AMness’, my consciousness is the way by which I change my world. As I change my concept of myself, I change the world.” — Neville Goddard*
+> “There is no other way to change in this world. ‘I am the way’. My ‘I AMness’, my consciousness is the way by which I change my world. As I change my concept of myself, I change the world.” — Neville Goddard
 
 There is something worth considering in this idea of [self-concept]{.glossary definition="The beliefs and descriptions you hold about who you are, including what you believe you are capable of."}. Listen for a moment to the statements you habitually make about yourself. *I never follow through. I am always behind. I am simply not that sort of person.*
 

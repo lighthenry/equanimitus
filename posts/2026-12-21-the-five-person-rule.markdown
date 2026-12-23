@@ -35,13 +35,17 @@ Tripling a team from 5 to 15 multiplies [communication overhead]{.glossary defin
 
 In *The Mythical Man-Month* (1975), Fred Brooks gave software its most violated law:
 
-> “Adding manpower to a late software project makes it later.”
+> “Adding manpower to a late software project makes it later.” — Fred Brooks, *The Mythical Man-Month* (1975)
 
 The drag bites immediately. In an empirical Lego-building study by Staats, Milkman, and Fox, **two-person teams finished in 36 minutes** while **four-person teams took 52 minutes** — 44% slower, and twice as overconfident about how fast they were moving. Add social loafing: extending Ringelmann’s rope-pulling work, Bibb Latané measured individual effort falling to 82% with one partner and 74% with five. Accountability dissolves into the gaps between seats.
 
 Robin Dunbar (1992/93) mapped nested human relationship limits around roughly 150 ties, with tighter layers near 5, 15, 50, and 150 — [Dunbar’s Number]{.glossary definition="Robin Dunbar's cognitive estimate (~150) for the number of stable social relationships a human can maintain, with tighter inner bands near 5, 15, and 50." meta="Anthropology" source="Robin Dunbar (1992/93); 2021 Bayesian reanalysis caveat" extra="A 2021 reanalysis found much wider statistical confidence intervals around 150 than pop-management writing admits — the directional penalty holds, even if the exact integers are not magic."}. One caveat worth respecting: a 2021 Bayesian reanalysis found far wider uncertainty intervals around 150 than popular management lore admits. Do not treat 150 as a biological law; simply notice that once a working group passes roughly fifteen people, shared mental models fracture into procedure.
 
-Jeff Bezos dismissed the reflex for endless alignment with four blunt words when asked if his two-pizza teams should communicate more: *“No, communication is terrible!”* Cross-team chatter is a tax paid in shipping time. Cut the wires until the builders can see the machine and fix it directly.
+Jeff Bezos dismissed the reflex for endless alignment with four blunt words when asked if his two-pizza teams should communicate more:
+
+> “No, communication is terrible!” — Jeff Bezos
+
+Cross-team chatter is a tax paid in shipping time. Cut the wires until the builders can see the machine and fix it directly.
 
 ---
 
@@ -63,7 +67,7 @@ Breakthrough teams invert all three, concentrating **authority, accountability, 
 
 Kelly Johnson built Lockheed’s [Skunk Works]{.glossary definition="Lockheed's insulated Advanced Development Programs unit founded under Kelly Johnson, governed by 14 austere rules stripping reporting overhead and granting direct engineering authority." meta="Case Study" source="Kelly Johnson, Skunk Works 14 Rules" extra="Delivered the XP-80 in 143 days, the U-2 in ~8 months, and the Mach 3.2 A-12/SR-71." } by stripping aerospace down to physics and ownership. His 14 Rules read like an assault on corporate habit: cut headcount to 10–25% of normal; grant genuine programme authority; **sever pay from headcount supervised**; keep builders attached through flight-testing to tighten feedback loops; minimise paperwork; and report specification exceptions upfront and honestly.
 
-His formula was plain: *“a concentration of a few good people solving problems far in advance — and at a fraction of the cost.”*
+> “A concentration of a few good people solving problems far in advance — and at a fraction of the cost.” — Kelly Johnson
 
 The receipts still embarrass modern schedules:
 
@@ -71,7 +75,11 @@ The receipts still embarrass modern schedules:
 - **U-2:** Roughly **eight months** from approval to first flight in August 1955.
 - **A-12 / SR-71:** First flights in April 1962 and December 1964 — cruising at Mach 3.2, built largely from titanium procured through shell companies.
 
-Johnson’s successor, Ben Rich, distilled the ethos into seven words: *“Be quick, be quiet, be on time.”* When an airframe glows at Mach 3.2, reality grades your homework without consulting a steering committee.
+Johnson’s successor, Ben Rich, distilled the ethos into seven words:
+
+> “Be quick, be quiet, be on time.” — Ben Rich
+
+When an airframe glows at Mach 3.2, reality grades your homework without consulting a steering committee.
 
 ---
 
@@ -79,13 +87,15 @@ Johnson’s successor, Ben Rich, distilled the ethos into seven words: *“Be qu
 
 Do not caricature the five-person rule as five geniuses sealed in a basement. Winning operations pair a tiny decision core with lean support machinery.
 
-At Bletchley Park, **Hut 8** attacked naval Enigma under Alan Turing alongside Hugh Alexander, Joan Clarke, Gordon Welchman, and Stuart Milner-Barry — backed by a wider workforce running over 200 Bombes around the clock. As Alexander wrote, *“if anyone was indispensable to Hut 8, it was Turing.”*
+At Bletchley Park, **Hut 8** attacked naval Enigma under Alan Turing alongside Hugh Alexander, Joan Clarke, Gordon Welchman, and Stuart Milner-Barry — backed by a wider workforce running over 200 Bombes around the clock.
+
+> “If anyone was indispensable to Hut 8, it was Turing.” — Hugh Alexander
 
 On **21 October 1941**, Turing, Welchman, Alexander, and Milner-Barry bypassed their own leadership and sent a direct letter (`HW 1/155`) to Winston Churchill asking for **twenty clerks and twenty typists** so mathematicians could stop losing hours to manual triage.
 
 Churchill responded the next day, **22 October 1941**, with a red sticker:
 
-> “ACTION THIS DAY. Make sure they have all they want on extreme priority and report to me that this has been done.”
+> “ACTION THIS DAY. Make sure they have all they want on extreme priority and report to me that this has been done.” — Winston Churchill, 22 October 1941
 
 Slogans are cheap. A 24-hour executive shield willing to break protocol over twenty clerks is what keeps real work moving.
 
@@ -97,7 +107,7 @@ Computing followed the same pattern. J. C. R. Licklider laid out the vision in *
 
 In 1968, Licklider and Taylor wrote plainly:
 
-> “Take any problem worthy of the name, and you find only a few people who can contribute effectively to its solution.”
+> “Take any problem worthy of the name, and you find only a few people who can contribute effectively to its solution.” — J. C. R. Licklider & Bob Taylor, 1968
 
 Inside PARC, Taylor shielded a compact group from quarterly corporate theatre and ran beanbag “Dealer” meetings where ideas faced blunt technical scrutiny regardless of rank. Out came the **Alto**, **Ethernet**, the **laser printer**, **Bravo**, and **SuperPaint**. And notice how it ended: PARC did not run out of talent. Xerox broke the shield and fumbled commercialisation, triggering the 1983 walkout to DEC’s Systems Research Center.
 
@@ -109,7 +119,9 @@ What about engineering programmes so vast they demand thousands of hands?
 
 Los Alamos (**Project Y**) opened in January 1943, ran roughly 27 months to the Trinity test on **16 July 1945**, and grew to around 6,000 residents. That does not refute the five-person rule; it demonstrates how to scale around it without poisoning the core.
 
-General Leslie Groves wrapped logistics, housing, and procurement inside a protective administrative shield. Inside the wire, Robert Oppenheimer resisted strict compartmentalised silos by holding a weekly **Colloquium**, forcing small working groups to share raw technical reality face-to-face before wrong assumptions hardened into months of wasted machining. Oppenheimer had no illusions about committees: *“a planning committee of seventeen people could not act.”*
+General Leslie Groves wrapped logistics, housing, and procurement inside a protective administrative shield. Inside the wire, Robert Oppenheimer resisted strict compartmentalised silos by holding a weekly **Colloquium**, forcing small working groups to share raw technical reality face-to-face before wrong assumptions hardened into months of wasted machining.
+
+> “A planning committee of seventeen people could not act.” — Robert Oppenheimer
 
 ---
 
