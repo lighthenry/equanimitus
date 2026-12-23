@@ -18,7 +18,9 @@ Neville Goddard sits furthest towards the contemplative end. Central to his work
 
 > “However, the only fate governing your life is the fate determined by your own concepts, your own assumptions; for an assumption, though false, if persisted in will harden into fact.” — Neville Goddard, *The Power of Awareness* (1952)
 
-By feeling, Goddard does not mean frantic optimism. He means quiet naturalness — the difference between longing for a skill and calmly inhabiting the posture of someone who practises it. As he puts it in *Feeling Is the Secret* (1944): “Signs follow, they do not precede. Proof that you are will follow the consciousness that you are; it will not precede it.”
+By feeling, Goddard does not mean frantic optimism. He means quiet naturalness — the difference between longing for a skill and calmly inhabiting the posture of someone who practises it. As he puts it in *Feeling Is the Secret* (1944):
+
+> “Signs follow, they do not precede. Proof that you are will follow the consciousness that you are; it will not precede it.” — Neville Goddard, *Feeling Is the Secret* (1944)
 
 To let that premise settle, he recommends a [State Akin to Sleep]{.glossary definition="A relaxed, drowsy hypnagogic state just before sleep used to step back from sensory distractions and mentally rehearse a brief scene implying an outcome is already complete." meta="Mental Rehearsal" source="Neville Goddard, Feeling Is the Secret (1944)" extra="Goddard treated drowsiness as a receptive state for the subconscious; in secular terms, it serves as low-friction imaginative rehearsal."}: stepping away from immediate noise before sleep and resting inside a brief scene implying the direction has taken hold. He spoke too of the Bridge of Incidents — ordinary, unexpected events unfolding between a present state and an assumed end.
 
@@ -34,7 +36,11 @@ Strip away the folklore, however, and a sober core remains. Hill refuses to trea
 
 By [autosuggestion]{.glossary definition="Deliberate, self-administered repetition of ideas, statements, or sensory cues intended to condition habitual beliefs and align attention with a chosen aim." meta="Self-Conditioning" source="Napoleon Hill, Think and Grow Rich (1937), Ch. 4" extra="Hill treats it as the everyday bridge between conscious intention and stable faith, rather than passive wishing."}, Hill means the deliberate cues you repeatedly feed your mind, guarding it like a garden against habitual doubt. Crucially, he pairs conviction with a [Definite Major Purpose]{.glossary definition="A single, clearly written central objective paired with a practical plan, a timeframe, and a willingness to give sustained effort in return." meta="Goal Discipline" source="Napoleon Hill, Think and Grow Rich (1937), Ch. 2 & Ch. 9" extra="Acts as an anchor against drifting: persistence relies on knowing specifically what you are building."} and surrounds it with unglamorous chapters on specialised knowledge, organised planning, decision, and peer support.
 
-Imagination — *synthetic* when recombining experience, *creative* in intuitive leaps — still needs staying power. “Riches do not respond to wishes,” Hill writes. “They respond only to definite plans, backed by definite desires, through constant PERSISTENCE.” Faith in the unseen is not an excuse to skip the craft; it is what keeps you returning to the drawing board when early drafts look clumsy.
+Imagination — *synthetic* when recombining experience, *creative* in intuitive leaps — still needs staying power.
+
+> “Riches do not respond to wishes. They respond only to definite plans, backed by definite desires, through constant PERSISTENCE.” — Napoleon Hill, *Think and Grow Rich* (1937)
+
+Faith in the unseen is not an excuse to skip the craft; it is what keeps you returning to the drawing board when early drafts look clumsy.
 
 ### Breaking the loop of the familiar self
 
@@ -44,7 +50,9 @@ In *Breaking the Habit of Being Yourself* (2012) and *Becoming Supernatural* (20
 
 > “Warning: when feelings become the means of thinking, or if we cannot think greater than how we feel, we can never change. To change is to think greater than how we feel. To change is to act greater than the familiar feelings of the memorized self.” — Joe Dispenza, *Breaking the Habit of Being Yourself* (2012)
 
-What stays with me is the quiet distinction between recalling the past and reliving it. Elsewhere in the same book he writes: “A memory without the emotional charge is called wisdom.”
+What stays with me is the quiet distinction between recalling the past and reliving it. Elsewhere in the same book he writes:
+
+> “A memory without the emotional charge is called wisdom.” — Joe Dispenza, *Breaking the Habit of Being Yourself* (2012)
 
 Intellectual honesty matters here too. Dispenza trained as a chiropractor, not a research neuroscientist, and mainstream scientists reject claims of broadcasting thoughts into a quantum field or replacing clinical care with meditation. What *does* hold up is [mental rehearsal]{.glossary definition="The systematic, vivid imagination of performing a skill or responding calmly without physical movement, recruiting overlapping neural pathways used in real execution." meta="Neuroscience" source="Pascual-Leone et al. (1995); Joe Dispenza (2012)" extra="Controlled experiments show mental practice expands motor-cortex representation, though it complements rather than replaces physical repetition."}. In a 1995 *Journal of Neurophysiology* study, Pascual-Leone and colleagues found that five days of imagined piano practice expanded motor-cortex finger maps much like physical practice — though real accuracy still required touching the keys. Pairing clear intention with calm, rehearsed attention (and gratitude ahead of proof) does not bend physics. It simply readies your response before pressure arrives.
 
@@ -56,7 +64,9 @@ This is where Mark Douglas provides the load-bearing counterweight. Writing from
 
 > “In society we can get by and even be successful with a facade of confidence because people will generally support each other’s illusions about themselves. The market, however, has no vested interest in supporting anyone’s illusions about himself. If a trader is feeling fearful, he can try to cover it up all he wants but his trading results will readily reflect his true feelings.” — Mark Douglas, *The Disciplined Trader* (1990)
 
-For Douglas, beliefs filter what we notice; projected rigidly into tomorrow, they harden into demands. “We have to be careful about what we project out into the future,” he writes in *Trading in the Zone*, “because nothing else has the potential to create more unhappiness and emotional misery than an unfulfilled expectation.”
+For Douglas, beliefs filter what we notice; projected rigidly into tomorrow, they harden into demands.
+
+> “We have to be careful about what we project out into the future, because nothing else has the potential to create more unhappiness and emotional misery than an unfulfilled expectation.” — Mark Douglas, *Trading in the Zone* (2000)
 
 His answer is a [probabilistic mindset]{.glossary definition="A framework that treats any single outcome as uncertain while placing conviction in a repeatable edge across a large series of attempts." meta="Concept" source="Mark Douglas, Trading in the Zone (2000)" extra="Resting on five fundamental truths: anything can happen, you need not know what comes next to succeed, wins and losses fall randomly, an edge merely tilts odds, and every moment is unique."}: anything can happen; you need not know what happens next to succeed; wins and losses distribute randomly; an edge merely tilts the odds; and every moment is unique. Faith, then, shifts away from insisting *this* attempt must work. It rests instead in [risk acceptance]{.glossary definition="Fully acknowledging and making peace with the possible loss or failure of an endeavour before committing, so uncertainty no longer provokes fear or self-sabotage." meta="Concept" source="Mark Douglas, Trading in the Zone (2000)" extra="When risk is genuinely accepted rather than merely tolerated, adverse feedback becomes plain information instead of emotional threat."} — defining your rules ahead of time, accepting that any single outcome may disappoint, and letting adverse feedback arrive as plain information rather than a verdict on your worth.
 
