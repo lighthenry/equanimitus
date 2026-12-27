@@ -81,7 +81,7 @@ Singapore designed its public service explicitly around that asymmetry:
 - Devolution: When central HR grew sluggish, reforms in 1990 and 1995 devolved hiring and promotion authority across 31 personnel boards sitting close to actual operational work.
 - Operator training: The Civil Service College (made a statutory board in 2001) stayed tethered to real delivery rather than abstract seminars.
 
-Contrast Whitehall’s generalist carousel. Rotating ambitious officials every 18 to 24 months across unrelated briefs ensures nobody remains in one chair long enough for their assumptions to collide with reality — reinforcing the exact same committee drag explored in [The Five-Person Rule](/posts/2026-12-21-the-five-person-rule.html).
+Contrast Whitehall’s generalist carousel. Rotating ambitious officials every 18 to 24 months across unrelated briefs ensures nobody remains in one chair long enough for their assumptions to collide with reality.
 
 ---
 
