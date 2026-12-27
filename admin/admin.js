@@ -1,4 +1,4 @@
-/* Equanimitus Studio — zero-cost GitHub-backed browser CMS for Daniel Holman */
+/* Equanimitus Studio — zero-cost GitHub-backed browser CMS for Dan Holy */
 (function () {
     'use strict';
 
@@ -27,7 +27,7 @@
         media: [],      // { name, path, sha, size, download_url, dataUrl? }
         pages: [
             { path: 'contact.markdown', label: 'Portfolio Intro', live: 'contact.html', desc: 'Introductory paragraph and heading above your selected works.' },
-            { path: 'about.md', label: 'About', live: 'about.html', desc: 'Your biography, principles, and background.' },
+            { path: 'about.md', label: 'About', live: 'about.html', desc: 'Your biography, principles, and note on the Dan Holy pseudonym.' },
             { path: 'work.markdown', label: 'Work', live: 'work.html', desc: 'Web design, architectural commissions, and advisory scope.' },
             { path: 'colophon.markdown', label: 'Colophon', live: 'colophon.html', desc: 'Typography, Hakyll build, dark mode, and Equanimitus Studio notes.' },
             { path: 'index.html', label: 'Home', live: 'index.html', desc: 'Opening paragraph, quote, and intro above the newest posts list.' },

@@ -52,7 +52,7 @@ None of that required turning the architects into software engineers or adding t
 
 The exact same law governs a tiny project built with bare hands.
 
-In July 2026 I tutored a dry-stone [Moongate](/projects/01-moongate.html) workshop in Waterford, Ireland as part of [EASA Seanchaí]{.glossary definition="The 46th European Architecture Students Assembly, held in Waterford, Ireland in July 2026, centred on storytelling, locality, and hands-on making." meta="Assembly" source="Waterford, Ireland · July 2026" extra="Dry-stone circular arch built without mortar as a quiet freestanding threshold."} (documented alongside participating works in *type.ie*’s [*How Stories Take Place*](https://www.type.ie/blog/how-stories-take-place)). There was no mortar, no slide deck, and no steering committee.
+In July 2026 I tutored a dry-stone [Moongate](/projects/01-moongate.html) workshop in Waterford, Ireland as part of [EASA Seanchaí]{.glossary definition="The 46th European Architecture Students Assembly, held in Waterford, Ireland in July 2026, centred on storytelling, locality, and hands-on making." meta="Assembly" source="Waterford, Ireland · July 2026" extra="Dry-stone circular arch built without mortar as a quiet freestanding threshold."}. There was no mortar, no slide deck, and no steering committee.
 
 In dry-stone walling, feedback is immediate and physical. Tilt a face stone two millimetres off bed or fudge a hearting joint, and the arch tells you within ten minutes. Gravity refuses to participate in corporate optimism. Every correction happens right there in the ring, by the people holding the stone.
 
