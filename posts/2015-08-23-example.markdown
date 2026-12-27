@@ -1,9 +1,0 @@
----
-title: Focus
-date: 2024-04-01
----
-
-A repository of daily habits to build and acquire Focus
-======================= 
-
-This post is written 

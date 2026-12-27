@@ -66,11 +66,11 @@ Most commentary about AI in architecture and design gets distracted by spectacle
 
 If you keep Boyd’s sequence intact, AI empowers a small physical room to behave like a much larger one *without adding a single extra communication channel*:
 
-1. Keep the room small. Coordination links grow as *n*(*n* − 1)/2. Five people generate 10 channels; fifty generate 1,225. Adding ten people to move faster usually slows the work down — a mechanism unpacked at length in [The Five-Person Rule](/posts/2026-12-21-the-five-person-rule.html).
+1. Keep the room small. Coordination links grow as *n*(*n* − 1)/2. Five people generate 10 channels; fifty generate 1,225. Adding ten people to move faster usually slows the work down.
 2. Let machines eat the relay race. Automation should wipe out manual exports, area-schedule reconciliation, broken polygons, repetitive variation logs, and boilerplate code — returning afternoons to people thinking around a table with models, trace, and real constraints.
 3. Never outsource judgement. Models can calculate a walking time or draft a function. They cannot stand on a muddy site, weigh competing human trade-offs, or take moral responsibility when concrete gets poured.
 4. Build owned, quiet tools. This very website follows the same instinct: plain Markdown compiled into static HTML via Hakyll, zero trackers, zero lock-in, warm archival reading comfort, and a small GitHub-backed browser CMS so publishing takes seconds. Heavy platforms tax attention; sharp, minimal tools disappear into the work.
-5. Ground conviction in feedback. Building anything uncertain asks for steady belief before proof arrives — the thread explored in [Faith](/posts/2026-12-20-faith-in-the-unseen.html) — paired with the honesty to update the instant the wall leans or the numbers come up short.
+5. Ground conviction in feedback. Building anything uncertain asks for steady belief before proof arrives, paired with the honesty to update the instant the wall leans or the numbers come up short.
 
 ---
 
