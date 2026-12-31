@@ -94,15 +94,15 @@ div#footer {
     text-align: right;
 }
 
-.footer-admin-link {
+.footer-link {
     color: #888;
     text-decoration: none;
     border-bottom: 0.5px solid transparent;
     transition: color 160ms ease, border-color 160ms ease;
 }
 
-.footer-admin-link:hover,
-.footer-admin-link:focus-visible {
+.footer-link:hover,
+.footer-link:focus-visible {
     color: #1f1e1b;
     border-bottom-color: #555;
 }
@@ -139,6 +139,16 @@ div.info {
 
 #newest {
     text-align: center;
+}
+
+#newest ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75em 0 0 0;
+}
+
+#newest li {
+    margin: 0.35em 0;
 }
 
 .archive-body {
@@ -966,6 +976,10 @@ h3 {
     margin: 34px 0 38px 0;
 }
 
+.project-gallery figure {
+    margin: 0;
+}
+
 .project-nav {
     display: flex;
     justify-content: space-between;
@@ -1103,12 +1117,12 @@ html[data-theme="dark"] div#footer {
     color: #8f8b82;
 }
 
-html[data-theme="dark"] .footer-admin-link {
+html[data-theme="dark"] .footer-link {
     color: #77736b;
 }
 
-html[data-theme="dark"] .footer-admin-link:hover,
-html[data-theme="dark"] .footer-admin-link:focus-visible {
+html[data-theme="dark"] .footer-link:hover,
+html[data-theme="dark"] .footer-link:focus-visible {
     color: #e6e2d9;
     border-bottom-color: #8f8b82;
 }
