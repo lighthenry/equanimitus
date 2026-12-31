@@ -414,32 +414,24 @@ h3 {
 }
 
 @media (min-width: 650px) {
-  #first-paragraph::first-letter {
-    font-family: "ElzevierCaps";
-    font-size: 7.2em;
-    margin: -.1em .03em -0.1em 0;
-    float: left;
-    line-height: 1.1;
-  }
-}
-
-@media all and (min-width: 650px) {
+    #first-paragraph::first-letter,
     .post-content p.drop-cap-jerusalem::first-letter {
         font-family: "ElzevierCaps";
         font-style: normal;
         font-size: 7.2em;
-        margin: 0em .03em -.1em 0;
+        line-height: 0.85;
         float: left;
-        line-height: 0.9;
+        margin: 0.03em 0.06em 0 0;
     }
 }
 
 #dropcap {
     font-family: "ElzevierCaps";
+    font-style: normal;
     font-size: 7.2em;
-    margin: -.1em .03em -.1em 0;
+    line-height: 0.85;
     float: left;
-    line-height: 1.1;
+    margin: 0.03em 0.06em 0 0;
 }
 
 
