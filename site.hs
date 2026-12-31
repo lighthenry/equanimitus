@@ -1,9 +1,9 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
-import           Data.Char (isDigit)
+import           Control.Monad (filterM)
+import           Data.Char (isDigit, toLower)
 import           Data.List (groupBy, sortBy)
 import           Data.Maybe (fromMaybe)
-import           Data.Monoid (mappend)
 import           Data.Ord (comparing)
 import           Hakyll
 
@@ -61,7 +61,7 @@ main = hakyll $ do
                 >>= loadAndApplyTemplate "templates/default.html" portfolioCtx
                 >>= relativizeUrls
 
-    match "posts/*" $ do
+    matchMetadata "posts/*" isPublished $ do
         route $ setExtension "html"
         compile $ pandocCompiler
             >>= loadAndApplyTemplate "templates/post.html"    postCtx
@@ -71,7 +71,7 @@ main = hakyll $ do
     create ["archive.html"] $ do
         route idRoute
         compile $ do
-            posts <- recentFirst =<< loadAll "posts/*"
+            posts <- recentFirst =<< loadPublishedPosts
             taggedPosts <- mapM (\p -> do
                 yr <- getPostYear (itemIdentifier p)
                 return (yr, p)) posts
@@ -82,9 +82,13 @@ main = hakyll $ do
                     field "year" (return . fst . itemBody) `mappend`
                     listFieldWith "posts" contentsPostCtx (return . snd . itemBody)
                 groupItems = map makeItem grouped
+                postsField =
+                    if null grouped
+                    then mempty
+                    else listField "postGroups" groupCtx (sequence groupItems)
             projects <- sortBy (comparing itemIdentifier) <$> loadAll "projects/*"
             let archiveCtx =
-                    listField "postGroups" groupCtx (sequence groupItems) `mappend`
+                    postsField `mappend`
                     listField "projects" defaultContext (return projects) `mappend`
                     constField "title" "Contents"                         `mappend`
                     defaultContext
@@ -98,10 +102,14 @@ main = hakyll $ do
     match "index.html" $ do
         route idRoute
         compile $ do
-            posts <- recentFirst =<< loadAll "posts/*"
-            let indexCtx =
-                    listField "posts" postCtx (return posts) `mappend`
-                    constField "title" "Home"                `mappend`
+            posts <- recentFirst =<< loadPublishedPosts
+            let postsField =
+                    if null posts
+                    then mempty
+                    else listField "posts" postCtx (return posts)
+                indexCtx =
+                    postsField `mappend`
+                    constField "title" "Home" `mappend`
                     defaultContext
 
             getResourceBody
@@ -118,6 +126,18 @@ main = hakyll $ do
 
 
 --------------------------------------------------------------------------------
+isPublished :: Metadata -> Bool
+isPublished meta =
+    case lookupString "draft" meta of
+        Just s  -> map toLower s `notElem` ["true", "yes", "1"]
+        Nothing -> True
+
+loadPublishedPosts :: Compiler [Item String]
+loadPublishedPosts = do
+    idents <- getMatches "posts/*"
+    published <- filterM (\i -> isPublished <$> getMetadata i) idents
+    mapM load published
+
 getPostYear :: MonadMetadata m => Identifier -> m String
 getPostYear ident = do
     mDate <- getMetadataField ident "date"

@@ -5,6 +5,7 @@ $partial("templates/dh-mark.html")$
 <nav class="toc" aria-label="Table of Contents">
     <section class="toc-book">
         <h2 class="toc-book-heading">Essays &amp; Notes</h2>
+        $if(postGroups)$
         <ol class="toc-chapters">
             $for(postGroups)$
             <li class="toc-chapter">
@@ -20,6 +21,9 @@ $partial("templates/dh-mark.html")$
             </li>
             $endfor$
         </ol>
+        $else$
+        <p class="toc-empty">Essays forthcoming.</p>
+        $endif$
     </section>
 
     <section class="toc-book">
