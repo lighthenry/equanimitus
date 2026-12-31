@@ -19,10 +19,6 @@ main = hakyll $ do
         route   idRoute
         compile copyFileCompiler
 
-    match "admin/*" $ do
-        route   idRoute
-        compile copyFileCompiler
-
     match "css/*" $ do
         route   idRoute
         compile compressCssCompiler

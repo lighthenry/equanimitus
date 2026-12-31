@@ -9,6 +9,10 @@ ratio: ratio-3x2
 tone: tone-stone
 image: /images/moongate.jpg
 heroCaption: Completed dry-stone moongate, Waterford, Ireland — July 2026.
+gallery1Image: /images/stone-png.jpg
+gallery1Caption: Stone sorting and base courses beside the timber batter-frame — placeholder caption.
+gallery2Image: /images/screenshot-2026-12-21-132736-png.jpg
+gallery2Caption: Laying the stone arch over timber centering — placeholder caption.
 nextUrl: /projects/02-timber-study-pavilion.html
 ---
 
@@ -17,10 +21,3 @@ A dry-stone circular moongate built in Waterford, Ireland in July 2026 as part o
 Working as a tutor on the workshop, the project centred on dry-stone walling as a hands-on craft — translating a traditional building technique into a quiet freestanding threshold within the landscape.
 
 The workshop was later featured in [*How stories take place*](https://www.type.ie/blog/how-stories-take-place) (*Type*, August 2026), which reflects on EASA Seanchaí’s temporary community of making and describes the stone arch as a craft-based story left embedded in the site.
-
-
-::: {.img-row .img-2}
-![](/images/stone-png.jpg)
-
-![](/images/screenshot-2026-12-21-132736-png.jpg)
-:::

@@ -35,20 +35,42 @@ $partial("templates/dh-mark.html")$
         $body$
     </div>
 
+    $if(gallery1Image)$
     <div class="project-gallery">
-        <figure style="margin:0;">
+        <figure>
+            <div class="project-plate has-image ratio-4x3 $tone$">
+                <img src="$gallery1Image$" alt="$if(gallery1Alt)$$gallery1Alt$$else$$title$ — plate 1$endif$" />
+            </div>
+            $if(gallery1Caption)$<figcaption class="project-figure-caption">$gallery1Caption$</figcaption>$endif$
+        </figure>
+        $if(gallery2Image)$
+        <figure>
+            <div class="project-plate has-image ratio-4x3 $tone$">
+                <img src="$gallery2Image$" alt="$if(gallery2Alt)$$gallery2Alt$$else$$title$ — plate 2$endif$" />
+            </div>
+            $if(gallery2Caption)$<figcaption class="project-figure-caption">$gallery2Caption$</figcaption>$endif$
+        </figure>
+        $endif$
+    </div>
+    $else$
+    $if(hidePlaceholders)$
+    $else$
+    <div class="project-gallery">
+        <figure>
             <div class="project-plate ratio-4x3 tone-plaster" role="img" aria-label="Placeholder drawing for $title$">
                 <span class="plate-label">Plan &amp; Elevation</span>
             </div>
             <figcaption class="project-figure-caption">Study drawing placeholder</figcaption>
         </figure>
-        <figure style="margin:0;">
+        <figure>
             <div class="project-plate ratio-4x3 tone-ash" role="img" aria-label="Placeholder detail photograph for $title$">
                 <span class="plate-label">Material Detail</span>
             </div>
             <figcaption class="project-figure-caption">Detail photograph placeholder</figcaption>
         </figure>
     </div>
+    $endif$
+    $endif$
 
     <nav class="project-nav" aria-label="Project navigation">
         <a href="/contact.html">&larr; Back to Portfolio</a>

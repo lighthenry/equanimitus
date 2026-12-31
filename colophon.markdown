@@ -37,14 +37,6 @@ Photographs inside essays and project narratives follow three strict editorial l
 
 ---
 
-### Equanimitus Studio (browser CMS)
-
-To keep publishing effortless without paying for hosted CMS software, the site includes a private single-page browser editor ([Equanimitus Studio]{.glossary definition="A zero-cost browser-based CMS living at /admin/ that commits Markdown, images, and metadata straight to GitHub using a scoped fine-grained token kept locally in the browser." meta="CMS" extra="Supports split-screen preview, visual glossary pop-frame building, drag-and-drop A/B/C image layouts, portfolio reordering, and atomic multi-file commits."}, at `/admin/`) that speaks directly to the GitHub API using a scoped fine-grained personal access token kept solely in the browser.
-
-From any screen, it handles Markdown essays, live split-screen preview, a visual pop-frame glossary builder, drag-and-drop image uploads with automatic A/B/C layout selection, portfolio reordering, core page editing, atomic multi-file commits, and a live deploy status indicator.
-
----
-
 ### Commissions
 
 If you are a founder, architect, writer, or boutique studio looking for an editorial website built with the same restraint and full source ownership, see the [Work](/work.html) page.
