@@ -1,17 +1,17 @@
 ---
-title: The Singapore Operating System
+title: The Singapore OS
 date: 2026-12-18
 draft: true
 ---
 
-Statecraft as a Coupled Machine
+Statecraft as Machine
 ===============================
 
-On 9 August 1965, Singapore was not granted independence so much as evicted into the sea. Cut loose from Malaysia without a hinterland or natural resources, it was a small tropical trading post facing British military withdrawal, communal riots in living memory, and unemployment that had climbed to 14% when Lee Kuan Yew took self-government in 1959.
+On 9 August 1965, Singapore was not granted independence so much as cast off, left adrift on the sea. It separated from Malaysia, it was without a hinterland or source of natural resource. The small tropical trading post faced British military withdrawal, the worst rioting in living memory, and unemployment that had climbed to 14% when Lee Kuan Yew took self-government in 1959.
 
-GDP per capita rose from roughly US\$428 in 1960 and US\$517 at separation in 1965 to US\$11,862 in 1990 and US\$23,853 in 2000 — an extraordinary transformation inside a single working lifetime.
+GDP per capita rose from roughly $428 in 1960 and $517 at separation in 1965 to $11,862 in 1990 and $23,853 in 2000 — an extraordinary transformation inside a single working lifetime.
 
-Every few years, a delegation from Whitehall or Washington flies into Changi, admires the airport, reads *From Third World to First*, and announces that the West needs “a bit more Singapore.” A sovereign fund here. A delivery unit there. Perhaps a new digital portal.
+Every few years, there comes a delegation from Whitehall or Washington who fly into Changi, they admire the airport, read *From Third World to First*, and announces that the West needs “a bit more Singapore.” A sovereign fund here. A delivery unit there. Perhaps a new digital portal.
 
 They always misread the machine. Singapore was never a vending machine for isolated policy papers. It was treated as a hostile engineering problem solved as a single, tightly coupled operating system. Western bureaucracies fail to imitate it not because they lack clever analysts, but because importing any *single* module collides with their own self-protecting incentive loops.
 
