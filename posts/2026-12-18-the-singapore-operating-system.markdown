@@ -1,6 +1,7 @@
 ---
 title: The Singapore Operating System
 date: 2026-12-18
+draft: true
 ---
 
 Statecraft as a Coupled Machine

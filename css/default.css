@@ -151,6 +151,20 @@ div.info {
     margin: 0.35em 0;
 }
 
+.empty-note {
+    text-align: center;
+    font-style: italic;
+    color: #88857d;
+    margin: 0.75em 0 0 0;
+}
+
+.toc-empty {
+    font-style: italic;
+    color: #88857d;
+    margin: 0;
+    padding-left: 1.75rem;
+}
+
 .archive-body {
     text-align: center;
 }
@@ -1140,8 +1154,10 @@ html[data-theme="dark"] .toc-entry a {
 
 html[data-theme="dark"] .toc-chapter-heading::before,
 html[data-theme="dark"] .toc-entry::before,
-html[data-theme="dark"] .toc-date {
-    color: #6e6b64;
+html[data-theme="dark"] .toc-date,
+html[data-theme="dark"] .empty-note,
+html[data-theme="dark"] .toc-empty {
+    color: #8c8880;
 }
 
 html[data-theme="dark"] .toc-entry a:hover,

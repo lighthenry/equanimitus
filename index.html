@@ -17,5 +17,9 @@ $partial("templates/dh-mark.html")$
 
 <section id="newest">
 	<h3>Newest</h3>
+	$if(posts)$
 	$partial("templates/post-list.html")$
+	$else$
+	<p class="empty-note">Essays forthcoming.</p>
+	$endif$
 </section>

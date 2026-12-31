@@ -1,6 +1,7 @@
 ---
 title: The Room as a Tool
 date: 2026-12-22
+draft: true
 ---
 
 People, Ideas, Machines
