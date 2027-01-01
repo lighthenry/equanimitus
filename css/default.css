@@ -414,10 +414,19 @@ h3 {
 }
 
 @media (min-width: 650px) {
+    #first-paragraph::first-line,
+    .post-content p.drop-cap-jerusalem::first-line {
+        font-variant: small-caps;
+        font-variant-caps: small-caps;
+        letter-spacing: 0.03em;
+    }
+
     #first-paragraph::first-letter,
     .post-content p.drop-cap-jerusalem::first-letter {
         font-family: "ElzevierCaps";
         font-style: normal;
+        font-variant: normal;
+        letter-spacing: normal;
         font-size: 7.2em;
         line-height: 0.85;
         float: left;
