@@ -1,7 +1,7 @@
 ---
 title: The Singapore OS
 date: 2026-12-18
-draft: true
+draft: false
 ---
 
 Statecraft as Machine
@@ -37,7 +37,7 @@ This is the layered apparatus of the state - LKY's complex machine - for which p
 
 ### Goh Keng Swee’s statutory boards
 
-Lee Kuan Yew brought about a survivalist discipline into matters of state. Goh Keng Swee . Taking over as Finance Minister in 1959, he inherited a S\$14 million deficit and turned it into a S\$1 million surplus — not by hollowing out state capacity, but by refusing to pretend politicians could run commercial operations directly.
+While Lee Kuan Yew oversaw the beginnings of a survivalist discipline in matters of state, Goh Keng Swee worked away beneath the LKY surface. He took over as Finance Minister in 1959, inheriting a $14 million deficit. By the year's end, it was a $1 million surplus. Much of this was through immediate austerity, but in this time he laid the groundwork for a rejection of a political philosophy that pretended politicians could run commercial operations successfully.
 
 > “One of the tragic illusions that many countries of the Third World entertain is the notion that politicians and civil servants can successfully perform entrepreneurial functions.” — Goh Keng Swee
 
