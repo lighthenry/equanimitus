@@ -1430,329 +1430,97 @@ html[data-theme="dark"] .project-body tbody tr:last-child td {
     }
 }
 
-/* Architectural monograph photographic spreads & quiet lightbox */
-.project-hero.is-wide-plate {
-    width: min(1040px, calc(100vw - 80px));
-    margin: 28px 0 56px calc((100% - min(1040px, calc(100vw - 80px))) / 2);
+/* Portfolio 4-photo instantaneous switcher (1 wide + 3 thumbnails, normal 600px column) */
+.project-body .photo-switcher,
+.post-content .photo-switcher,
+.photo-switcher {
+    margin: 1.75em 0;
+    width: 100%;
     box-sizing: border-box;
 }
 
-.project-hero.is-wide-plate .project-plate img {
-    cursor: zoom-in;
-}
-
-.monograph-sequence {
-    width: min(1040px, calc(100vw - 80px));
-    margin: 68px 0 60px calc((100% - min(1040px, calc(100vw - 80px))) / 2);
-    box-sizing: border-box;
+.photo-switcher-grid {
     display: flex;
     flex-direction: column;
-    gap: 88px;
+    gap: 6px;
 }
 
-.plate-spread {
-    display: grid;
+.photo-switcher-main-frame {
     width: 100%;
-    gap: 40px;
-    align-items: start;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background-color: #dcdbd6;
 }
 
-.plate-spread.spread-asym-right {
-    grid-template-columns: 1.48fr 1fr;
-}
-
-.plate-spread.spread-asym-left {
-    grid-template-columns: 1fr 1.48fr;
-}
-
-.plate-spread.spread-portrait-left {
-    grid-template-columns: 0.84fr 1.16fr;
-    gap: 44px;
-    align-items: center;
-}
-
-.plate-spread.spread-portrait-right {
-    grid-template-columns: 1.16fr 0.84fr;
-    gap: 44px;
-    align-items: center;
-}
-
-.plate-spread.spread-even {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px;
-}
-
-.project-body .plate-fig,
-.monograph-sequence .plate-fig {
+.photo-switcher p {
     margin: 0;
+    height: 100%;
 }
 
-.plate-fig.is-offset {
-    margin-top: 64px;
-}
-
-.plate-fig img {
+.photo-switcher .photo-switcher-main {
     display: block;
     width: 100%;
-    height: auto;
-    background-color: #e6e4de;
-    cursor: zoom-in;
-    transition: opacity 220ms ease;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.plate-fig img:hover,
-.project-hero.is-wide-plate .project-plate img:hover {
-    opacity: 0.96;
+.photo-switcher-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
 }
 
-.plate-fig figcaption,
-.project-hero.is-wide-plate .project-figure-caption {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-top: 11px;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: #6f6c65;
-    font-style: italic;
-    text-align: left;
-}
-
-.plate-num {
-    flex-shrink: 0;
-    font-style: normal;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    font-variant-numeric: tabular-nums;
-    color: #9b978e;
-}
-
-/* Progressive-enhancement gentle reveal for below-fold monograph plates */
-.plate-fig.will-reveal {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.plate-fig.will-reveal.is-revealed {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .plate-fig.will-reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}
-
-/* Quiet paper-ground plate lightbox */
-.plate-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 36px 40px 28px 40px;
-    box-sizing: border-box;
-    background: rgb(245 245 245 / 98%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: #1f1e1b;
-    font-family: 'EB Garamond', Georgia, serif;
-    opacity: 0;
-    transition: opacity 180ms ease;
-}
-
-.plate-lightbox.is-open {
-    opacity: 1;
-}
-
-.plate-lightbox[hidden] {
-    display: none;
-}
-
-.plate-lightbox-stage {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: min(1240px, 92vw);
-    max-height: 88vh;
-}
-
-.plate-lightbox-img {
-    display: block;
-    max-width: min(1240px, 92vw);
-    max-height: 78vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-}
-
-.plate-lightbox-bar {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    margin-top: 14px;
-    font-size: 0.86rem;
-    color: #5f5c55;
-}
-
-.plate-lightbox-caption {
-    font-style: italic;
-    text-align: left;
-}
-
-.plate-lightbox-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    flex-shrink: 0;
-    font-style: normal;
-}
-
-.plate-lightbox-counter {
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    font-variant-numeric: tabular-nums;
-    color: #8c8880;
-}
-
-.plate-lightbox-btn {
+.photo-switcher-thumb {
     appearance: none;
     border: 0;
-    background: transparent;
-    color: #4a4741;
-    font-family: inherit;
-    font-size: 0.96rem;
-    line-height: 1;
-    padding: 4px 6px;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background-color: #dcdbd6;
+    display: block;
     cursor: pointer;
-    transition: color 140ms ease;
 }
 
-.plate-lightbox-btn:focus {
+.photo-switcher-thumb:focus {
     outline: none;
 }
 
-.plate-lightbox-btn:focus-visible {
-    outline: 1.5px solid #70634b;
+.photo-switcher-thumb:focus-visible {
+    outline: 2px solid #70634b;
     outline-offset: 2px;
 }
 
-.plate-lightbox-btn:hover,
-.plate-lightbox-btn:focus-visible {
-    color: #000;
+.photo-switcher .photo-switcher-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
-.plate-lightbox-close {
-    position: fixed;
-    top: 18px;
-    right: 22px;
-    font-size: 1.35rem;
-    padding: 6px 10px;
+.photo-switcher-caption {
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: #77746d;
+    font-style: italic;
+    text-align: left;
 }
 
-html[data-theme="dark"] .plate-fig img {
-    background-color: #1d1c19;
+html[data-theme="dark"] .photo-switcher-main-frame,
+html[data-theme="dark"] .photo-switcher-thumb {
+    background-color: #21201c;
 }
 
-html[data-theme="dark"] .plate-fig figcaption,
-html[data-theme="dark"] .project-hero.is-wide-plate .project-figure-caption {
-    color: #9a968c;
-}
-
-html[data-theme="dark"] .plate-num {
-    color: #6f6c64;
-}
-
-html[data-theme="dark"] .plate-lightbox {
-    background: rgb(20 20 18 / 98%);
-    color: #e6e2d9;
-}
-
-html[data-theme="dark"] .plate-lightbox-bar {
-    color: #a6a197;
-}
-
-html[data-theme="dark"] .plate-lightbox-counter {
-    color: #7c7870;
-}
-
-html[data-theme="dark"] .plate-lightbox-btn {
-    color: #b8b3a8;
-}
-
-html[data-theme="dark"] .plate-lightbox-btn:hover,
-html[data-theme="dark"] .plate-lightbox-btn:focus-visible {
-    color: #fffdf8;
-}
-
-@media (max-width: 820px) {
-    .project-hero.is-wide-plate,
-    .monograph-sequence {
-        width: calc(100vw - 48px);
-        margin-left: calc((100% - (100vw - 48px)) / 2);
-    }
-    .monograph-sequence {
-        gap: 56px;
-        margin-top: 52px;
-    }
-    .plate-spread,
-    .plate-spread.spread-portrait-left,
-    .plate-spread.spread-portrait-right {
-        gap: 24px;
-    }
-    .plate-fig.is-offset {
-        margin-top: 36px;
-    }
-}
-
-@media (max-width: 640px) {
-    .project-hero.is-wide-plate,
-    .monograph-sequence {
-        width: 100%;
-        margin-left: 0;
-    }
-    .project-hero.is-wide-plate {
-        margin-top: 20px;
-        margin-bottom: 36px;
-    }
-    .monograph-sequence {
-        margin-top: 44px;
-        margin-bottom: 40px;
-        gap: 40px;
-    }
-    .plate-spread,
-    .plate-spread.spread-asym-right,
-    .plate-spread.spread-asym-left,
-    .plate-spread.spread-portrait-left,
-    .plate-spread.spread-portrait-right,
-    .plate-spread.spread-even {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-    .plate-fig.is-offset {
-        margin-top: 0;
-    }
-    .plate-lightbox {
-        padding: 20px 16px;
-    }
-    .plate-lightbox-bar {
-        flex-direction: column;
-        gap: 8px;
-    }
+html[data-theme="dark"] .photo-switcher-caption {
+    color: #8f8b82;
 }
 
 @media print {
     .theme-toggle,
-    .glossary-popup,
-    .plate-lightbox { display: none; }
+    .glossary-popup { display: none; }
     .glossary, .hover-preview { border: 0; }
 }
