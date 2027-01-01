@@ -19,9 +19,9 @@ They always misread the machine. Singapore was never a vending machine for isola
 
 ---
 
-### The five-layer stack
+### The five interlocking layers
 
-Singapore’s competence rests on five load-bearing layers locked together so each reinforces the others:
+Singapore’s administrative competence rested on a complex system composing of five interlocking layers:
 
 | Layer | Singapore OS | Typical Western Equilibrium |
 | :--- | :--- | :--- |
@@ -31,13 +31,13 @@ Singapore’s competence rests on five load-bearing layers locked together so ea
 | Executive Pay | High, transparent, outcome-indexed compensation | Low headline caps + deferred corporate cash-outs |
 | Deterrence | CPIB (1952), PCA (1960), asset confiscation | Ethics seminars, revolving-door compliance |
 
-This coupling is why piecemeal copying fails. High pay *without* ruthless deterrence breeds gilded corruption. Deterrence *without* market-priced pay drives capable talent into private finance and leaves the state staffed by risk-averse lifers. Autonomous agencies *without* veto collapse turn into expensive slide factories charging taxpayers for delay.
+This is the layered apparatus of the state - LKY's complex machine - for which piecemeal copying fails in the West. High pay *without* ruthless deterrence breeds gilded corruption. Deterrence *without* market-priced pay means the path of least resistance for capable talent becomes private finance, leaving the state staffed by risk-averse lifelong stand-ins. Autonomous agencies *without* veto collapse turn projects of the state into expensive meanders, charging taxpayers for delay.
 
 ---
 
-### Unbundle execution: Goh Keng Swee’s statutory boards
+### Goh Keng Swee’s statutory boards
 
-If Lee Kuan Yew enforced survival discipline, Goh Keng Swee was the chief engineer who wired the board. Taking over as Finance Minister in 1959, he inherited a S\$14 million deficit and turned it into a S\$1 million surplus — not by hollowing out state capacity, but by refusing to pretend politicians could run commercial operations directly.
+Lee Kuan Yew brought about a survivalist discipline into matters of state. Goh Keng Swee . Taking over as Finance Minister in 1959, he inherited a S\$14 million deficit and turned it into a S\$1 million surplus — not by hollowing out state capacity, but by refusing to pretend politicians could run commercial operations directly.
 
 > “One of the tragic illusions that many countries of the Third World entertain is the notion that politicians and civil servants can successfully perform entrepreneurial functions.” — Goh Keng Swee
 
