@@ -18,7 +18,7 @@ $partial("templates/dh-mark.html")$
         </div>
     </div>
 
-    <figure class="project-hero">
+    <figure class="project-hero$if(image)$ is-wide-plate$endif$">
         $if(image)$
         <div class="project-plate has-image $if(ratio)$$ratio$$else$ratio-16x10$endif$ $tone$">
             <img src="$image$" alt="$title$" />
@@ -28,7 +28,7 @@ $partial("templates/dh-mark.html")$
             <span class="plate-label">Plate $number$ — Primary View</span>
         </div>
         $endif$
-        <figcaption class="project-figure-caption">$heroCaption$</figcaption>
+        <figcaption class="project-figure-caption">$if(image)$<span class="plate-num">01</span>$endif$<span>$heroCaption$</span></figcaption>
     </figure>
 
     <div class="project-body post-content">

@@ -465,3 +465,128 @@ document.addEventListener('DOMContentLoaded', function () {
         sync(nextDark);
     });
 });
+
+// Quiet monograph lightbox and gentle below-fold plate reveal
+document.addEventListener('DOMContentLoaded', function () {
+    const projectPage = document.querySelector('.project-page');
+    if (!projectPage) return;
+
+    const plateImgs = Array.from(
+        projectPage.querySelectorAll('.project-hero.is-wide-plate .project-plate img, .monograph-sequence .plate-fig img')
+    );
+    if (!plateImgs.length) return;
+
+    // Gentle reveal for plates below the initial fold
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+        const figs = Array.from(projectPage.querySelectorAll('.monograph-sequence .plate-fig'));
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+
+        figs.forEach(function (fig) {
+            const rect = fig.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.92) {
+                fig.classList.add('will-reveal');
+                observer.observe(fig);
+            }
+        });
+    }
+
+    // Minimal paper-ground lightbox for inspecting plates full-bleed
+    const lb = document.createElement('div');
+    lb.className = 'plate-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Photograph viewer');
+    lb.hidden = true;
+    lb.innerHTML =
+        '<button type="button" class="plate-lightbox-btn plate-lightbox-close" aria-label="Close">&times;</button>' +
+        '<div class="plate-lightbox-stage">' +
+            '<img class="plate-lightbox-img" src="" alt="" />' +
+            '<div class="plate-lightbox-bar">' +
+                '<span class="plate-lightbox-caption"></span>' +
+                '<span class="plate-lightbox-controls">' +
+                    '<button type="button" class="plate-lightbox-btn plate-lightbox-prev" aria-label="Previous plate">&larr;</button>' +
+                    '<span class="plate-lightbox-counter"></span>' +
+                    '<button type="button" class="plate-lightbox-btn plate-lightbox-next" aria-label="Next plate">&rarr;</button>' +
+                '</span>' +
+            '</div>' +
+        '</div>';
+    document.body.appendChild(lb);
+
+    const lbImg = lb.querySelector('.plate-lightbox-img');
+    const lbCap = lb.querySelector('.plate-lightbox-caption');
+    const lbCounter = lb.querySelector('.plate-lightbox-counter');
+    const btnClose = lb.querySelector('.plate-lightbox-close');
+    const btnPrev = lb.querySelector('.plate-lightbox-prev');
+    const btnNext = lb.querySelector('.plate-lightbox-next');
+    let current = 0;
+    let lastFocus = null;
+
+    function getCaption(img) {
+        const fig = img.closest('figure');
+        if (!fig) return img.alt || '';
+        const cap = fig.querySelector('figcaption');
+        if (!cap) return img.alt || '';
+        const clone = cap.cloneNode(true);
+        const num = clone.querySelector('.plate-num');
+        if (num) num.remove();
+        return clone.textContent.trim();
+    }
+
+    function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+    }
+
+    function show(idx) {
+        current = (idx + plateImgs.length) % plateImgs.length;
+        const img = plateImgs[current];
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = getCaption(img);
+        lbCounter.textContent = pad2(current + 1) + ' / ' + pad2(plateImgs.length);
+    }
+
+    function open(idx) {
+        lastFocus = document.activeElement;
+        show(idx);
+        lb.hidden = false;
+        requestAnimationFrame(function () {
+            lb.classList.add('is-open');
+        });
+        btnClose.focus();
+    }
+
+    function close() {
+        lb.classList.remove('is-open');
+        setTimeout(function () {
+            if (!lb.classList.contains('is-open')) lb.hidden = true;
+        }, 180);
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    plateImgs.forEach(function (img, idx) {
+        img.addEventListener('click', function () {
+            open(idx);
+        });
+    });
+
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
+    btnNext.addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
+    lb.addEventListener('click', function (e) {
+        if (e.target === lb) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'ArrowRight') show(current + 1);
+    });
+});
