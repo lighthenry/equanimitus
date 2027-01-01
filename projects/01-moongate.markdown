@@ -30,3 +30,17 @@ The workshop was later featured in [*How stories take place*](https://www.type.i
 </div>
 <figcaption class="photo-switcher-caption">Setting the timber OSB centering between the rising dry-stone haunches.</figcaption>
 </figure>
+
+Each summer, the European Architecture Students Assembly brings together students and tutors from across Europe for two weeks of self-organised workshops, talks, and collective living. In Waterford in 2026, EASA Seanchaí turned school grounds, vaulted halls, and rain-sheltered clearings into a temporary campus of making.
+
+<figure class="photo-switcher">
+<div class="photo-switcher-grid">
+<div class="photo-switcher-main-frame"><img class="photo-switcher-main" src="/images/easa-field.jpg" alt="Temporary timber and red-and-white fabric workshop installations standing across the playing field in front of a weathered Georgian house at EASA Seanchaí" /></div>
+<div class="photo-switcher-thumbs" role="group" aria-label="Select photograph to view larger">
+<button type="button" class="photo-switcher-thumb" data-caption="Red timber lettering marking the entrance lawn of the Waterford assembly. Photograph by Owen Hill." aria-label="View larger: Red timber lettering marking the entrance lawn of the Waterford assembly. Photograph by Owen Hill."><img src="/images/easa-sign.jpg" alt="Staked red wooden letters spelling easa seanchaí across the entrance lawn in front of the school campus building" /></button>
+<button type="button" class="photo-switcher-thumb" data-caption="Assembly lecture beneath the stained glass and timber vaulting of the hall. Photograph by Owen Hill." aria-label="View larger: Assembly lecture beneath the stained glass and timber vaulting of the hall. Photograph by Owen Hill."><img src="/images/easa-lecture.jpg" alt="Assembly participants gathered inside a vaulted hall with a stained glass window and projected circular Seanchaí EASA Waterford 2026 emblem" /></button>
+<button type="button" class="photo-switcher-thumb" data-caption="Timber framing continuing beneath a rigged tarpaulin in the Waterford rain. Photograph by Owen Hill." aria-label="View larger: Timber framing continuing beneath a rigged tarpaulin in the Waterford rain. Photograph by Owen Hill."><img src="/images/easa-tarp.jpg" alt="Workshop participants cutting and assembling timber under a blue tarpaulin strung between pine trees on a rainy day" /></button>
+</div>
+</div>
+<figcaption class="photo-switcher-caption">Workshop installations set across the playing field at EASA Seanchaí. Photograph by Owen Hill.</figcaption>
+</figure>
