@@ -15,7 +15,7 @@ main = hakyll $ do
         route   idRoute
         compile copyFileCompiler
 
-    match "js/script.js" $ do
+    match "js/*" $ do
         route   idRoute
         compile copyFileCompiler
 
