@@ -1680,6 +1680,279 @@ html[data-theme="dark"] .hex-map-frame {
     border-color: #32302b;
 }
 
+/* Interactive monochrome India architectural route map + specimen plate (600px column) */
+.india-route {
+    margin: 0 0 2.1em 0;
+}
+
+.india-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.india-map-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #77746d;
+}
+
+.india-map-replay {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 0.5px solid transparent;
+    padding: 0 0 1px 0;
+    font-family: inherit;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: #88857d;
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.india-map-replay:hover,
+.india-map-replay:focus-visible {
+    color: #1f1e1b;
+    border-bottom-color: #77746d;
+}
+
+.india-map-frame {
+    width: 100%;
+    aspect-ratio: 600 / 680;
+    background-color: #efeee9;
+    border: 0.5px solid #d5d3cd;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.india-map-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.india-stop-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 12px 0 0 0;
+    padding: 10px 0;
+    border-top: 0.5px solid #d5d3cd;
+    border-bottom: 0.5px solid #d5d3cd;
+}
+
+.india-stop-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 0.5px solid transparent;
+    padding: 0 0 1px 0;
+    font-family: inherit;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    color: #77746d;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.india-stop-btn:hover,
+.india-stop-btn:focus-visible,
+.india-stop-btn.is-active {
+    color: #1f1e1b;
+    border-bottom-color: #25231f;
+}
+
+.india-plate {
+    display: grid;
+    grid-template-columns: 264px 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 18px;
+}
+
+.india-plate-media {
+    width: 100%;
+}
+
+.india-plate-img-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: #dcdbd6;
+    overflow: hidden;
+}
+
+.project-body .india-plate-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.india-plate-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.india-plate-photos[hidden] {
+    display: none;
+}
+
+.india-plate-subbtn {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-left: 1.5px solid transparent;
+    padding: 1px 0 1px 8px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: #88857d;
+    cursor: pointer;
+}
+
+.india-plate-subbtn:hover,
+.india-plate-subbtn:focus-visible,
+.india-plate-subbtn.is-active {
+    color: #1f1e1b;
+    border-left-color: #25231f;
+}
+
+.india-plate-info {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.india-plate-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #88857d;
+    font-variant-numeric: tabular-nums;
+}
+
+.india-plate-title {
+    margin: 6px 0 4px 0;
+    font-size: 1.18rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #1f1e1b;
+    font-variant: small-caps;
+}
+
+.india-plate-meta {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: #77746d;
+    margin-bottom: 12px;
+}
+
+.project-body .india-plate-note {
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    text-align: left;
+    hyphens: auto;
+}
+
+.india-plate-count {
+    font-size: 0.74rem;
+    font-style: italic;
+    color: #88857d;
+    margin-bottom: 16px;
+}
+
+.india-plate-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 0.5px solid #d5d3cd;
+}
+
+.india-plate-prev,
+.india-plate-next {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 0.5px solid transparent;
+    padding: 0 0 1px 0;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: #4a4741;
+    cursor: pointer;
+}
+
+.india-plate-prev:hover,
+.india-plate-next:hover,
+.india-plate-prev:focus-visible,
+.india-plate-next:focus-visible {
+    color: #1f1e1b;
+    border-bottom-color: #55524b;
+}
+
+@media (max-width: 640px) {
+    .india-plate {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+html[data-theme="dark"] .india-map-title,
+html[data-theme="dark"] .india-plate-meta,
+html[data-theme="dark"] .india-plate-eyebrow,
+html[data-theme="dark"] .india-plate-count {
+    color: #8f8b82;
+}
+
+html[data-theme="dark"] .india-map-frame {
+    background-color: #191815;
+    border-color: #32302b;
+}
+
+html[data-theme="dark"] .india-stop-strip,
+html[data-theme="dark"] .india-plate-nav {
+    border-color: #34322d;
+}
+
+html[data-theme="dark"] .india-map-replay,
+html[data-theme="dark"] .india-stop-btn,
+html[data-theme="dark"] .india-plate-subbtn {
+    color: #8c8880;
+}
+
+html[data-theme="dark"] .india-map-replay:hover,
+html[data-theme="dark"] .india-map-replay:focus-visible,
+html[data-theme="dark"] .india-stop-btn:hover,
+html[data-theme="dark"] .india-stop-btn:focus-visible,
+html[data-theme="dark"] .india-stop-btn.is-active,
+html[data-theme="dark"] .india-plate-subbtn:hover,
+html[data-theme="dark"] .india-plate-subbtn.is-active,
+html[data-theme="dark"] .india-plate-title,
+html[data-theme="dark"] .india-plate-prev:hover,
+html[data-theme="dark"] .india-plate-next:hover {
+    color: #e6e2d9;
+    border-color: #8f8b82;
+}
+
+html[data-theme="dark"] .india-plate-img-frame {
+    background-color: #21201c;
+}
+
+html[data-theme="dark"] .india-plate-prev,
+html[data-theme="dark"] .india-plate-next {
+    color: #b8b3a8;
+}
+
 @media print {
     .theme-toggle,
     .glossary-popup { display: none; }
