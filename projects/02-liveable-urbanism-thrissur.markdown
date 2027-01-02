@@ -18,6 +18,21 @@ Held from 11 to 13 July 2025 at the [Lalitha Kala Akademi Gallery]{.glossary def
 
 Attended by local residents, students, planners, and the Mayor of Thrissur, the three-day exhibition paired wall-mounted research inside Laurie Baker’s brick gallery with public talks in the adjoining auditorium. Compiled into the studio’s research booklet — which I co-edited alongside fellow MArch and BSc researchers — the work combined 3D laser scanning, drone orthomosaic photogrammetry, GIS mapping, space syntax analysis, and community interviews to measure both urban form and everyday quality of life.
 
+<figure class="hex-map" id="thrissur-hex-map" data-src="/js/thrissur-hex.json">
+<div class="hex-map-header">
+<span class="hex-map-title">Population Density · Building-Weighted Hex Grid</span>
+<div class="hex-map-controls" role="group" aria-label="Animation mode">
+<button type="button" class="hex-map-btn is-active" data-mode="radial" aria-pressed="true">Radial</button>
+<button type="button" class="hex-map-btn" data-mode="density" aria-pressed="false">By density</button>
+</div>
+</div>
+<div class="hex-map-frame">
+<canvas class="hex-map-canvas" role="img" aria-label="Monochrome building-weighted hexagonal population density map of Thrissur around Swaraj Round and a 5 km containment radius"></canvas>
+</div>
+<figcaption class="hex-map-caption">Building-weighted population density across Thrissur (Census 2011). Hover any cell to inspect its ward.</figcaption>
+</figure>
+<script src="/js/thrissur-hex.js?v=1" defer="defer"></script>
+
 <figure class="photo-switcher">
 <div class="photo-switcher-grid">
 <div class="photo-switcher-main-frame"><img class="photo-switcher-main" src="/images/thrissur-gallery-entrance.jpg" alt="Liveable Urbanism Thrissur exhibition banner outside the arched brick entrance of Lalitha Kala Akademi Art Gallery, next to the Laurie Baker and COSTFORD plaque" loading="lazy" decoding="async" /></div>

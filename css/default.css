@@ -1581,6 +1581,105 @@ html[data-theme="dark"] .photo-switcher-caption {
     color: #8f8b82;
 }
 
+/* Monochrome cartographic hex density plate (600px normal column, sharp corners) */
+.hex-map {
+    margin: 1.85em 0;
+}
+
+.hex-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.hex-map-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #77746d;
+}
+
+.hex-map-controls {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.hex-map-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 0.5px solid transparent;
+    padding: 0 0 1px 0;
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: #88857d;
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.hex-map-btn:hover,
+.hex-map-btn:focus-visible,
+.hex-map-btn.is-active {
+    color: #1f1e1b;
+    border-bottom-color: #77746d;
+}
+
+.hex-map-btn:focus-visible {
+    outline: 2px solid #70634b;
+    outline-offset: 2px;
+}
+
+.hex-map-frame {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #efeee9;
+    border: 0.5px solid #d5d3cd;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.hex-map-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.hex-map-caption {
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: #77746d;
+    font-style: italic;
+    text-align: left;
+    min-height: 1.35em;
+}
+
+html[data-theme="dark"] .hex-map-title,
+html[data-theme="dark"] .hex-map-caption {
+    color: #8f8b82;
+}
+
+html[data-theme="dark"] .hex-map-btn {
+    color: #77736b;
+}
+
+html[data-theme="dark"] .hex-map-btn:hover,
+html[data-theme="dark"] .hex-map-btn:focus-visible,
+html[data-theme="dark"] .hex-map-btn.is-active {
+    color: #e6e2d9;
+    border-bottom-color: #8f8b82;
+}
+
+html[data-theme="dark"] .hex-map-frame {
+    background-color: #191815;
+    border-color: #32302b;
+}
+
 @media print {
     .theme-toggle,
     .glossary-popup { display: none; }
