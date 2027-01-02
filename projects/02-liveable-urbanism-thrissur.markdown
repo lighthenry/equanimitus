@@ -7,8 +7,8 @@ typology: Exhibition · Urban Research
 layout: is-wide
 ratio: ratio-3x2
 tone: tone-stone
-image: /images/thrissur-scanner.jpg
-heroCaption: Fieldwork in Thrissur — 3D laser scanning and photogrammetry data collection ahead of the exhibition.
+image: /images/thrissur-orthomosaic.jpg
+heroCaption: Drone orthomosaic photogrammetry of the Jai Hind Market area at 1:1000 scale, Thrissur — 2025.
 hidePlaceholders: true
 prevUrl: /projects/01-moongate.html
 nextUrl: /projects/03-mill-barn-conversion.html
@@ -36,7 +36,7 @@ Grown radially around Vadakkunnathan Temple and Swaraj Round, Thrissur faces low
 <div class="photo-switcher-grid">
 <div class="photo-switcher-main-frame"><img class="photo-switcher-main" src="/images/thrissur-swaraj-aerial.jpg" alt="Aerial drone view of Vadakkunnathan Temple and the tree-ringed Swaraj Round at the centre of Thrissur extending toward the urban periphery" loading="lazy" decoding="async" /></div>
 <div class="photo-switcher-thumbs" role="group" aria-label="Select photograph to view larger">
-<button type="button" class="photo-switcher-thumb" data-caption="Drone orthomosaic photogrammetry of the Jai Hind Market area at 1:1000 scale." aria-label="View larger: Drone orthomosaic photogrammetry of the Jai Hind Market area at 1:1000 scale."><img src="/images/thrissur-orthomosaic.jpg" alt="Top-down drone orthomosaic photogrammetry map of dense tiled and metal roofs around Jai Hind Market in central Thrissur" loading="lazy" decoding="async" /></button>
+<button type="button" class="photo-switcher-thumb" data-caption="Fieldwork in Thrissur — 3D laser scanning and photogrammetry data collection." aria-label="View larger: Fieldwork in Thrissur — 3D laser scanning and photogrammetry data collection."><img src="/images/thrissur-scanner.jpg" alt="Fieldwork in Thrissur beside a FARO 3D laser scanner mounted on a tripod for photogrammetry data collection" loading="lazy" decoding="async" /></button>
 <button type="button" class="photo-switcher-thumb" data-caption="Field mapping along the canal and Kole wetland edge at Vanchi Kulam." aria-label="View larger: Field mapping along the canal and Kole wetland edge at Vanchi Kulam."><img src="/images/thrissur-wetlands.jpg" alt="Researcher recording spatial data along a palm-lined canal bordering the green wetlands at Vanchi Kulam in Thrissur" loading="lazy" decoding="async" /></button>
 <button type="button" class="photo-switcher-thumb" data-caption="Afternoon shade and public life beneath the rain trees around the central maidan." aria-label="View larger: Afternoon shade and public life beneath the rain trees around the central maidan."><img src="/images/thrissur-maidan-shade.jpg" alt="Residents sitting and talking in dappled afternoon shade beneath rain trees along the black-and-white kerb of the central maidan in Thrissur" loading="lazy" decoding="async" /></button>
 </div>
