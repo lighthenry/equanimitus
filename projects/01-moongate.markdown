@@ -10,7 +10,7 @@ tone: tone-stone
 image: /images/moongate.jpg
 heroCaption: Completed dry-stone moongate, Waterford, Ireland — July 2026.
 hidePlaceholders: true
-nextUrl: /projects/02-timber-study-pavilion.html
+nextUrl: /projects/02-liveable-urbanism-thrissur.html
 ---
 
 A dry-stone circular moongate built in Waterford, Ireland in July 2026 as part of [EASA Seanchaí]{.glossary definition="The 46th European Architecture Students’ Assembly, held in Waterford, Ireland from 26 July to 9 August 2026 around the theme of storytelling, shared craft, and temporary communities of making." meta="Assembly" source="Waterford, Ireland · July–August 2026" extra="Traditionally, the seanchaí was a keeper and teller of stories passing knowledge between generations and places." link="https://www.type.ie/blog/how-stories-take-place" link-label="Read the Type review"}, the 46th European Architecture Students Assembly. Co-tutored alongside Sian Powell, Estera Rihtarić, and Elliot Follows, the workshop centred on dry-stone walling as a hands-on craft — translating a traditional rural building technique into a quiet, freestanding threshold within the landscape.
