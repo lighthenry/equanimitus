@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var paragraphs = posts[i].getElementsByTagName('p');
         for (var j = 0; j < paragraphs.length; j++) {
             var p = paragraphs[j];
-            if (p.closest('.img-row')) continue;
+            if (p.closest('.img-row, .india-route, .hex-map, .photo-switcher')) continue;
             if ((p.textContent || '').trim().length > 0) {
                 p.classList.add('drop-cap-jerusalem');
                 break;

@@ -18,6 +18,8 @@ $partial("templates/dh-mark.html")$
         </div>
     </div>
 
+    $if(hideHero)$
+    $else$
     <figure class="project-hero">
         $if(image)$
         <div class="project-plate has-image $if(ratio)$$ratio$$else$ratio-16x10$endif$ $tone$">
@@ -30,6 +32,7 @@ $partial("templates/dh-mark.html")$
         $endif$
         <figcaption class="project-figure-caption">$heroCaption$</figcaption>
     </figure>
+    $endif$
 
     <div class="project-body post-content">
         $body$

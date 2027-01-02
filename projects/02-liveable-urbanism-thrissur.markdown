@@ -11,7 +11,7 @@ image: /images/thrissur-orthomosaic.jpg
 heroCaption: Drone orthomosaic photogrammetry of the Jai Hind Market area at 1:1000 scale, Thrissur — 2025.
 hidePlaceholders: true
 prevUrl: /projects/01-moongate.html
-nextUrl: /projects/03-mill-barn-conversion.html
+nextUrl: /projects/03-india-architectural-route.html
 ---
 
 Held from 11 to 13 July 2025 at the [Lalitha Kala Akademi Gallery]{.glossary definition="The Kerala Lalitha Kala Akademi art gallery in Thrissur, designed by Laurie Baker and constructed by COSTFORD, noted for its perforated brick jali walls and arched brickwork." meta="Venue" source="Thrissur, Kerala · 11–13 July 2025" extra="Open 10:00–19:00 daily, pairing gallery displays of urban mapping with public presentations in the adjoining K. C. S. Panicker Memorial Auditorium."}, the Liveable Urbanism exhibition presented urban research and spatial proposals toward making Thrissur, Kerala a more liveable and sustainable city. Open daily from 10:00 to 19:00, the show was produced by the Welsh School of Architecture’s Liveable Urbanism vertical studio at Cardiff University, led by Dr Shibu Raman in collaboration with civic, academic, and architectural partners across Kerala.
