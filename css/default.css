@@ -1604,7 +1604,13 @@ html[data-theme="dark"] .photo-switcher-caption {
 .hex-map-controls {
     display: inline-flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 8px;
+}
+
+.hex-map-sep {
+    color: #b8b5ad;
+    font-size: 0.72rem;
+    user-select: none;
 }
 
 .hex-map-btn {
