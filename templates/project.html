@@ -21,7 +21,7 @@ $partial("templates/dh-mark.html")$
     <figure class="project-hero">
         $if(image)$
         <div class="project-plate has-image $if(ratio)$$ratio$$else$ratio-16x10$endif$ $tone$">
-            <img src="$image$" alt="$title$" />
+            <img src="$image$" alt="$title$" fetchpriority="high" decoding="async" />
         </div>
         $else$
         <div class="project-plate $if(ratio)$$ratio$$else$ratio-16x10$endif$ $tone$" role="img" aria-label="Placeholder photograph for $title$">
