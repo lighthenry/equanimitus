@@ -4,8 +4,8 @@ number: "04"
 location: Pembrokeshire
 year: "2024"
 typology: Cultural
-layout: is-wide
-ratio: ratio-3x2
+layout: is-pair is-offset
+ratio: ratio-4x3
 tone: tone-limestone
 heroCaption: Horizon window and shelving wall — placeholder plate.
 prevUrl: /projects/03-mill-barn-conversion.html

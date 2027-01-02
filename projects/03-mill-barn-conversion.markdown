@@ -4,11 +4,11 @@ number: "03"
 location: Devon
 year: "2025"
 typology: Adaptive Reuse
-layout: is-pair is-offset
+layout: is-pair
 ratio: ratio-4x3
 tone: tone-plaster
 heroCaption: East gable and yard threshold — placeholder plate.
-prevUrl: /projects/02-timber-study-pavilion.html
+prevUrl: /projects/02-liveable-urbanism-thrissur.html
 nextUrl: /projects/04-coastal-reading-room.html
 ---
 
